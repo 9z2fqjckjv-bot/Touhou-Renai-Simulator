@@ -743,22 +743,57 @@
     }
   }
 
-  // 親グループを表示状態にするヘルパー
+  function isStarExclusiveLayerName(rawName) {
+    return /^\s*\*/.test(String(rawName || ''));
+  }
+
+  function isSampleLayerGroupName(rawName) {
+    const s = String(rawName || '').normalize('NFKC').trim();
+    return s.includes('表情サンプル') || s.includes('サンプル');
+  }
+
+  function isNodeVisibleWithinGroup(node, stopParent) {
+    let curr = node;
+    while (curr && curr !== stopParent) {
+      if (curr.hidden) return false;
+      curr = curr._parent;
+    }
+    return Boolean(node);
+  }
+
+  // 親グループを表示状態にしつつ、PSDTool規約の排他記号（*で始まる兄弟要素）を自動非表示にするヘルパー
   function ensureParentsVisible(node) {
     let curr = node;
     while (curr) {
       curr.hidden = false;
-      curr = curr._parent;
+      const parent = curr._parent;
+      if (parent && Array.isArray(parent.children) && isStarExclusiveLayerName(curr.name)) {
+        parent.children.forEach(sib => {
+          if (sib && sib !== curr && isStarExclusiveLayerName(sib.name)) {
+            sib.hidden = true;
+          }
+        });
+      }
+      curr = parent;
     }
   }
 
-  // 親グループの可視性を子要素の表示状態に合わせて同期
+  // 親グループの可視性を子要素の表示状態に合わせて同期（サンプルグループの誤再表示も防止）
   function syncEffectParentVisibility(node) {
-    let curr = node._parent;
+    let curr = node ? node._parent : null;
     while (curr) {
-      if (curr.children && curr.children.length > 0) {
+      if (isSampleLayerGroupName(curr.name)) {
+        curr.hidden = true;
+      } else if (curr.children && curr.children.length > 0) {
         const anyChildVisible = curr.children.some(c => !c.hidden);
         curr.hidden = !anyChildVisible;
+        if (!curr.hidden && curr._parent && Array.isArray(curr._parent.children) && isStarExclusiveLayerName(curr.name)) {
+          curr._parent.children.forEach(sib => {
+            if (sib && sib !== curr && isStarExclusiveLayerName(sib.name)) {
+              sib.hidden = true;
+            }
+          });
+        }
       }
       curr = curr._parent;
     }
@@ -771,71 +806,118 @@
     state.toggleLayers = [];
 
     let layerIdCounter = 1;
+    const subEntityRe = /(?:^|\/)\s*[!*]*(人形|ちっさいの|上海|蓬莱|傘|オプション|使い魔)(?:\s|\/|$)/;
 
-    function walk(node, parentNode = null, parentPath = []) {
+    function annotateAll(node, parentNode = null, parentPath = []) {
       if (!node) return;
-
       node._parent = parentNode;
-      const layerId = `layer_${layerIdCounter++}`;
-      node._layerId = layerId;
+      node._layerId = `layer_${layerIdCounter++}`;
       node._initialVisible = !node.hidden;
-
       const currentPath = [...parentPath, node.name || ''];
       node._fullPath = currentPath.join(' / ');
+      if (!node.children || node.children.length === 0) {
+        state.flatLayers.push(node);
+      } else {
+        node.children.forEach(ch => annotateAll(ch, node, currentPath));
+      }
+    }
 
-      // グループノード
+    if (psd.children) {
+      psd.children.forEach(child => annotateAll(child, null, []));
+    }
+
+    function walk(node) {
+      if (!node) return;
+      const fullPath = node._fullPath || '';
+      const isSubEntity = subEntityRe.test(fullPath);
+
       if (node.children && node.children.length > 0) {
         const groupName = (node.name || '').trim();
-        const cleanGroupName = groupName.replace(/^[!*]/, '').trim();
+        const cleanGroupName = groupName.replace(/^\s*[!*]+/, '').trim();
 
-        // 子要素にさらにグループ（フォルダ）を持っているか
+        // 『表情サンプル』『サンプル』グループ内部のレイヤーは partGroups / toggleLayers に混入させない
+        if (isSampleLayerGroupName(groupName)) {
+          return;
+        }
+
         const hasChildGroups = node.children.some(c => c.children && c.children.length > 0);
-        const isSampleGroup = groupName.includes('表情サンプル') || groupName.includes('サンプル');
-
-        // 排他パーツグループの判定:
-        // 子要素にグループを持たず直接描画レイヤーを持ち、かつ名前が ! で始まる、または目・口・眉・体・服・ポーズ等
-        const isPartGroup = !hasChildGroups && !isSampleGroup && (
+        const isFacePartGroup = /^(目|右目|左目|口|眉)$/.test(cleanGroupName) && (groupName.startsWith('!') || /^(目|右目|左目|口|眉)$/.test(cleanGroupName));
+        const isOtherPartGroup = !hasChildGroups && (
           groupName.startsWith('!') ||
-          /^(目|口|眉|体|服|衣装|ポーズ|前髪|後ろ髪|羽|腕|装飾|頭)/.test(cleanGroupName)
+          /^(体|服|衣装|ポーズ|前髪|後ろ髪|羽|腕|装飾|頭)/.test(cleanGroupName)
         );
 
-        if (isPartGroup) {
-          state.partGroups[cleanGroupName] = {
-            id: layerId,
+        if (isFacePartGroup || isOtherPartGroup) {
+          const options = [];
+          const managedNodes = [];
+
+          node.children.forEach(child => {
+            managedNodes.push(child);
+            if (child.children && child.children.length > 0) {
+              const isStarSubPalette = child.children.every(gc => isStarExclusiveLayerName(gc.name));
+              if (isStarSubPalette) {
+                const palName = (child.name || '').replace(/^\s*[!*]+/, '').trim();
+                child.children.forEach(gc => {
+                  managedNodes.push(gc);
+                  const gcClean = (gc.name || '').replace(/^\s*[!*]+/, '').trim();
+                  options.push({
+                    id: gc._layerId,
+                    name: child._initialVisible ? gcClean : `[${palName}] ${gcClean}`,
+                    rawName: gcClean,
+                    isPrimaryPalette: Boolean(child._initialVisible),
+                    initialVisible: Boolean(child._initialVisible && gc._initialVisible),
+                    node: gc
+                  });
+                });
+              } else {
+                const optName = (child.name || '').replace(/^\s*[!*]+/, '').trim();
+                options.push({
+                  id: child._layerId,
+                  name: optName,
+                  rawName: optName,
+                  isPrimaryPalette: true,
+                  initialVisible: Boolean(child._initialVisible),
+                  node: child
+                });
+              }
+            } else {
+              const optName = (child.name || '').replace(/^\s*[!*]+/, '').trim();
+              options.push({
+                id: child._layerId,
+                name: optName,
+                rawName: optName,
+                isPrimaryPalette: true,
+                initialVisible: Boolean(child._initialVisible),
+                node: child
+              });
+            }
+          });
+
+          let groupKey = cleanGroupName;
+          if (isSubEntity) {
+            const topOwner = (fullPath.split(' / ')[0] || '').replace(/^\s*[!*]+/, '').trim();
+            groupKey = topOwner ? `${topOwner}: ${cleanGroupName}` : cleanGroupName;
+          }
+          if (state.partGroups[groupKey]) {
+            groupKey = `${fullPath.replace(/\s*\/\s*/g, ': ')}`;
+          }
+
+          state.partGroups[groupKey] = {
+            id: node._layerId,
             node: node,
-            name: cleanGroupName,
-            options: []
+            name: groupKey,
+            baseName: cleanGroupName,
+            isSubEntity: isSubEntity,
+            managedNodes: managedNodes,
+            options: options
           };
-
-          node.children.forEach(child => {
-            child._parent = node;
-            child._layerId = `layer_${layerIdCounter++}`;
-            child._initialVisible = !child.hidden;
-            child._fullPath = [...currentPath, child.name || ''].join(' / ');
-            state.flatLayers.push(child);
-
-            const optName = (child.name || '').replace(/^[!*]/, '').trim();
-            state.partGroups[cleanGroupName].options.push({
-              id: child._layerId,
-              name: optName,
-              node: child
-            });
-          });
         } else {
-          // コンテナグループ (例: !表情, 顔色, 感情マーク等)
-          node.children.forEach(child => {
-            walk(child, node, currentPath);
-          });
+          node.children.forEach(child => walk(child));
         }
       } else {
-        // リーフノード (漫符、感情マーク、エフェクトなど)
-        state.flatLayers.push(node);
-        const cleanName = (node.name || '').replace(/^[!*]/, '').trim();
-        const fullPath = node._fullPath || '';
-
-        // 漫符・感情・エフェクトの3種類をスマート分類
+        const cleanName = (node.name || '').replace(/^\s*[!*]+/, '').trim();
         let cat = 'その他エフェクト';
-        if (/漫符|感情マーク|マーク|記号|音符|ハート|いらっ|気づき|うきうき|どんより|怒り|！|？/.test(fullPath)) {
+        if (/漫符|感情マーク|マーク|記号|音符|ハート|いらっ|気づき|うきうき|どんより|怒り|こーん|ワイワイ|キラキラ|あせあせ|！|？/.test(fullPath)) {
           cat = '漫符';
         } else if (/涙|汗/.test(fullPath)) {
           cat = '感情';
@@ -844,9 +926,10 @@
         }
 
         state.toggleLayers.push({
-          id: layerId,
+          id: node._layerId,
           name: cleanName,
           category: cat,
+          isSubEntity: isSubEntity,
           fullPath: fullPath,
           node: node
         });
@@ -854,12 +937,12 @@
     }
 
     if (psd.children) {
-      psd.children.forEach(child => walk(child, null));
+      psd.children.forEach(child => walk(child));
     }
 
-    // 初期状態での親グループ可視性同期
+    // 初期状態での親グループ可視性同期（初期表示中のトグルのみ対象）
     state.toggleLayers.forEach(item => {
-      if (!item.node.hidden) {
+      if (!item.node.hidden && item.node._parent && !item.node._parent.hidden) {
         syncEffectParentVisibility(item.node);
       }
     });
@@ -896,17 +979,19 @@
         btn.className = 'part-btn';
         btn.textContent = opt.name;
         btn.title = opt.name;
-        if (!opt.node.hidden) {
+        if (isNodeVisibleWithinGroup(opt.node, grp.node) && !grp.node.hidden) {
           btn.classList.add('active');
         }
 
         btn.addEventListener('click', () => {
-          // 排他選択: 他のオプションを非表示にし、これだけ表示
-          grp.options.forEach(o => {
-            o.node.hidden = true;
-          });
+          // 排他選択: 他のオプションおよびサブパレットを非表示にし、これだけ表示
+          if (grp.managedNodes) {
+            grp.managedNodes.forEach(n => { n.hidden = true; });
+          } else {
+            grp.options.forEach(o => { o.node.hidden = true; });
+          }
           opt.node.hidden = false;
-          // 親グループチェーン全体を表示状態にする
+          // 親グループチェーン全体を表示状態にする（兄弟の *表情サンプル 等も自動排他OFF）
           ensureParentsVisible(opt.node);
 
           grid.querySelectorAll('.part-btn').forEach(b => b.classList.remove('active'));
@@ -1035,6 +1120,7 @@
   const PRESETS_DEF = [
     { name: '通常', emoji: '🙂', eyes: ['普通', '普通目', '通常'], mouth: ['閉じ', '口閉じ', '普通'], brow: ['普通', '通常'], effect: [] },
     { name: '笑顔', emoji: '😄', eyes: ['笑い', '笑い目', '目閉じ'], mouth: ['笑い', '口閉じ笑い', '小口笑い'], brow: ['笑う', '普通'], effect: [] },
+    { name: 'ウィンク', emoji: '😉', eyes: ['ウィンク', 'ウインク', '片目閉じ', '片目', 'wink', '笑い', '笑い目'], mouth: ['小口笑い', '口閉じ笑い', '笑い'], brow: ['笑う', '普通'], effect: [] },
     { name: '大笑い', emoji: '😆', eyes: ['笑い', '目閉じ'], mouth: ['大口笑い', '大口開け', 'ワハハ'], brow: ['笑う'], effect: ['うきうき'] },
     { name: '怒り', emoji: '😠', eyes: ['見開き', '普通目', '強気'], mouth: ['むっ', '口閉じ（むっ）', 'への字'], brow: ['怒り', '強気'], effect: ['いらっ', '怒り'] },
     { name: '困り・焦り', emoji: '😰', eyes: ['普通目', '見開き'], mouth: ['あわわ', '小口開け'], brow: ['困る', '泣く'], effect: ['汗', '困り'] },
@@ -1067,42 +1153,64 @@
       return;
     }
 
-    // サンプル表情グループがあれば非表示にして通常パーツを表示優先にする
+    // サンプル表情グループとその内部レイヤーを非表示にして個別パーツを表示優先にする
     function hideSampleGroups(node) {
       if (!node) return;
-      if (node.name && (node.name.includes('表情サンプル') || node.name.includes('サンプル'))) {
+      if (node.name && isSampleLayerGroupName(node.name)) {
         node.hidden = true;
+        if (node.children) node.children.forEach(c => { c.hidden = true; });
+        return;
       }
       if (node.children) node.children.forEach(hideSampleGroups);
     }
     hideSampleGroups(state.psdData);
 
-    // 目、口、眉グループを探してマッチするものを選択
+    // 本体キャラクターの目、口、眉グループを探してマッチするものを1つだけ排他選択
     Object.keys(state.partGroups).forEach(groupName => {
       const grp = state.partGroups[groupName];
+      if (grp.isSubEntity) return;
+      const baseName = grp.baseName || groupName;
       let targetNames = [];
-      if (/目/.test(groupName)) targetNames = preset.eyes;
-      else if (/口/.test(groupName)) targetNames = preset.mouth;
-      else if (/眉/.test(groupName)) targetNames = preset.brow;
+      if (/^(目|右目|左目)$/.test(baseName)) targetNames = preset.eyes;
+      else if (/^口$/.test(baseName)) targetNames = preset.mouth;
+      else if (/^眉$/.test(baseName)) targetNames = preset.brow;
 
       if (targetNames && targetNames.length > 0) {
-        // マッチするオプションを探す
         let matched = null;
         for (const t of targetNames) {
-          matched = grp.options.find(o => o.name.includes(t));
+          matched =
+            grp.options.find(o => o.isPrimaryPalette !== false && (o.rawName || o.name) === t) ||
+            grp.options.find(o => o.isPrimaryPalette !== false && (o.rawName || o.name).includes(t)) ||
+            grp.options.find(o => (o.rawName || o.name).includes(t));
           if (matched) break;
         }
+        if (!matched) {
+          matched = grp.options.find(o => o.initialVisible) || grp.options[0];
+        }
         if (matched) {
-          grp.options.forEach(o => o.node.hidden = true);
+          if (grp.managedNodes) {
+            grp.managedNodes.forEach(n => { n.hidden = true; });
+          } else {
+            grp.options.forEach(o => { o.node.hidden = true; });
+          }
           matched.node.hidden = false;
           ensureParentsVisible(matched.node);
         }
       }
     });
 
-    // トグル漫符・感情・エフェクトの適用
+    // トグル漫符・感情・エフェクトの適用（同一フォルダ内の * 排他記号も尊重）
+    const usedStarParents = new Set();
     state.toggleLayers.forEach(item => {
-      const shouldShow = preset.effect.some(e => item.name.includes(e));
+      if (item.isSubEntity) return;
+      let shouldShow = preset.effect.some(e => item.name.includes(e));
+      if (shouldShow && isStarExclusiveLayerName(item.node.name) && item.node._parent) {
+        if (usedStarParents.has(item.node._parent)) {
+          shouldShow = false;
+        } else {
+          usedStarParents.add(item.node._parent);
+        }
+      }
       item.node.hidden = !shouldShow;
       syncEffectParentVisibility(item.node);
     });
@@ -1145,7 +1253,8 @@
         card.addEventListener('click', () => {
           sampleGroup.children.forEach(s => s.hidden = true);
           sample.hidden = false;
-          sampleGroup.hidden = false;
+          ensureParentsVisible(sample);
+          buildExpressionPartsUI();
           renderComposite();
           updateLayerTreeStates();
           showToast(`サンプル「${sample.name}」を適用しました`, 'success');

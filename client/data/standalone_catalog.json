@@ -14,6 +14,8 @@
           "aq1_spd": 100,
           "aq1_fsc": 100,
           "default_bg_keyword": "博麗神社",
+          "theme_color": "#c93b3b",
+          "char_gender": "W",
           "canon_profile": "博麗神社の巫女。一人称は「私」。裏表がなくマイペースで少し素っ気ないが面倒見が良く、外来人に対しても分け隔てなく接する。口調は「〜ね」「〜わ」「〜かしら？」。",
           "aliases": [
             "博麗霊夢",
@@ -30,7 +32,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 100,
           "aq1_fsc": 100,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#9a5b00",
+          "char_gender": "W",
           "canon_profile": "普通の魔法使い。一人称は「私」。明るく快活で努力家、語尾に「〜だぜ」「〜だな」「〜のぜ」を使う竹を割ったような性格。",
           "aliases": [
             "霧雨魔理沙",
@@ -52,7 +56,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 115,
           "aq1_fsc": 120,
-          "default_bg_keyword": "紅魔館",
+          "default_bg_keyword": "霧の湖",
+          "theme_color": "#0369a1",
+          "char_gender": "W",
           "canon_profile": "霧の湖の氷の妖精。一人称は「あたい」。元気いっぱいで自信家（「あたいったら最強ね！」）。",
           "aliases": [
             "チルノ",
@@ -68,7 +74,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 120,
           "aq1_fsc": 115,
-          "default_bg_keyword": "紅魔館",
+          "default_bg_keyword": "紅魔館大図書館",
+          "theme_color": "#6d28d9",
+          "char_gender": "W",
           "canon_profile": "紅魔館の大図書館に籠もる知識と日陰の少女。一人称は「私」。物静かで落ち着いた知的な話し方。",
           "aliases": [
             "パチュリー・ノーレッジ",
@@ -86,6 +94,8 @@
           "aq1_spd": 100,
           "aq1_fsc": 100,
           "default_bg_keyword": "紅魔館",
+          "theme_color": "#be123c",
+          "char_gender": "W",
           "canon_profile": "レミリアの妹。一人称は「私」。純粋無垢で好奇心旺盛、少し危うい可愛らしさがある。",
           "aliases": [
             "フランドール・スカーレット",
@@ -103,7 +113,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 63,
           "aq1_fsc": 165,
-          "default_bg_keyword": "紅魔館",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#334155",
+          "char_gender": "W",
           "canon_profile": "東方Project『紅魔郷』に登場する「ルーミア」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "ルーミア",
@@ -121,6 +133,8 @@
           "aq1_spd": 80,
           "aq1_fsc": 150,
           "default_bg_keyword": "紅魔館",
+          "theme_color": "#9f1239",
+          "char_gender": "W",
           "canon_profile": "紅魔館の主である吸血鬼。一人称は「私」。カリスマ性と気品あるお嬢様口調と子供っぽい無邪気さを併せ持つ。",
           "aliases": [
             "レミリア・スカーレット",
@@ -138,6 +152,8 @@
           "aq1_spd": 105,
           "aq1_fsc": 125,
           "default_bg_keyword": "紅魔館",
+          "theme_color": "#1e40af",
+          "char_gender": "W",
           "canon_profile": "紅魔館の完璧で瀟洒なメイド長。一人称は「私」。丁寧かつ凛とした落ち着きのある口調。",
           "aliases": [
             "十六夜咲夜",
@@ -154,7 +170,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "紅魔館",
+          "default_bg_keyword": "紅魔館大図書館",
+          "theme_color": "#15803d",
+          "char_gender": "W",
           "canon_profile": "東方Project『紅魔郷』に登場する「大図書館擬人化」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "大図書館擬人化"
@@ -169,7 +187,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 96,
           "aq1_fsc": 138,
-          "default_bg_keyword": "紅魔館",
+          "default_bg_keyword": "霧の湖",
+          "theme_color": "#15803d",
+          "char_gender": "W",
           "canon_profile": "東方Project『紅魔郷』に登場する「大妖精」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "大妖精",
@@ -185,7 +205,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 95,
           "aq1_fsc": 165,
-          "default_bg_keyword": "紅魔館",
+          "default_bg_keyword": "紅魔館大図書館",
+          "theme_color": "#881337",
+          "char_gender": "W",
           "canon_profile": "東方Project『紅魔郷』に登場する「小悪魔」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "小悪魔",
@@ -203,6 +225,8 @@
           "aq1_spd": 110,
           "aq1_fsc": 155,
           "default_bg_keyword": "紅魔館",
+          "theme_color": "#166534",
+          "char_gender": "W",
           "canon_profile": "東方Project『紅魔郷』に登場する「紅美鈴」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "紅美鈴",
@@ -220,6 +244,8 @@
           "aq1_spd": 100,
           "aq1_fsc": 108,
           "default_bg_keyword": "紅魔館",
+          "theme_color": "#0f766e",
+          "char_gender": "W",
           "canon_profile": "東方Project『紅魔郷』に登場する「紅魔館擬人化」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "紅魔館擬人化"
@@ -239,7 +265,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 110,
           "aq1_fsc": 130,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#1d4ed8",
+          "char_gender": "W",
           "canon_profile": "魔法の森に住む七色の人形遣い。一人称は「私」。上品で落ち着いた都会的な話し方（「〜わ」「〜かしら」）をするが、親しくなると世話焼き。",
           "aliases": [
             "アリス・マーガトロイド",
@@ -257,7 +285,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 95,
           "aq1_fsc": 135,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "白玉楼",
+          "theme_color": "#0369a1",
+          "char_gender": "W",
           "canon_profile": "東方Project『妖々夢』に登場する「リリカ・プリズムリバー」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "リリカ・プリズムリバー",
@@ -275,7 +305,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 110,
           "aq1_fsc": 115,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "霧の湖",
+          "theme_color": "#047857",
+          "char_gender": "W",
           "canon_profile": "東方Project『妖々夢』に登場する「リリーホワイト」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "リリーホワイト",
@@ -292,7 +324,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 92,
           "aq1_fsc": 112,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "霧の湖",
+          "theme_color": "#1e3a8a",
+          "char_gender": "W",
           "canon_profile": "東方Project『妖々夢』に登場する「レティ・ホワイトロック」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "レティ・ホワイトロック",
@@ -308,7 +342,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 96,
           "aq1_fsc": 127,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "スキマ",
+          "theme_color": "#6b21a8",
+          "char_gender": "W",
           "canon_profile": "境界を操る大妖怪。一人称は「私」。妖艶で謎めいた大人の余裕を漂わせる丁寧語・お姉さん口調。",
           "aliases": [
             "八雲紫",
@@ -325,7 +361,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 115,
           "aq1_fsc": 113,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "縁側_昼",
+          "theme_color": "#4338ca",
+          "char_gender": "W",
           "canon_profile": "東方Project『妖々夢』に登場する「八雲藍」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "八雲藍",
@@ -342,7 +380,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 80,
           "aq1_fsc": 160,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "縁側_昼",
+          "theme_color": "#c2410c",
+          "char_gender": "W",
           "canon_profile": "東方Project『妖々夢』に登場する「橙」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "橙",
@@ -358,7 +398,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 96,
           "aq1_fsc": 127,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "白玉楼",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "白玉楼の亡霊の姫。一人称は「私」。おっとりマイペースで食通、掴みどころのない優雅な包容力がある。",
           "aliases": [
             "西行寺幽々子",
@@ -375,7 +417,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 115,
           "aq1_fsc": 120,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "白玉楼",
+          "theme_color": "#0f766e",
+          "char_gender": "W",
           "canon_profile": "白玉楼の半人半霊の庭師兼剣術指南役。一人称は「私」（または「みょん」）。真面目で一生懸命、少し天然でお化けが苦手。",
           "aliases": [
             "魂魄妖夢",
@@ -392,7 +436,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "白玉楼",
+          "theme_color": "#0f766e",
+          "char_gender": "M",
           "canon_profile": "東方Project『妖々夢』に登場する「魂魄妖忌」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "魂魄妖忌"
@@ -412,7 +458,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 105,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "屋台_夜",
+          "theme_color": "#9d174d",
+          "char_gender": "W",
           "canon_profile": "東方Project『永夜抄』に登場する「ミスティア・ローレライ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "ミスティア・ローレライ",
@@ -430,7 +478,9 @@
           "aq1_voice": "m1",
           "aq1_spd": 110,
           "aq1_fsc": 140,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#166534",
+          "char_gender": "W",
           "canon_profile": "東方Project『永夜抄』に登場する「リグル・ナイトバグ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "リグル・ナイトバグ",
@@ -447,7 +497,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 95,
           "aq1_fsc": 145,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "和風の家(日中)",
+          "theme_color": "#1d4ed8",
+          "char_gender": "W",
           "canon_profile": "東方Project『永夜抄』に登場する「上白沢慧音」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "上白沢慧音",
@@ -464,7 +516,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 90,
           "aq1_fsc": 130,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "永遠亭",
+          "theme_color": "#3730a3",
+          "char_gender": "W",
           "canon_profile": "東方Project『永夜抄』に登場する「八意永琳」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "八意永琳",
@@ -481,7 +535,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 110,
           "aq1_fsc": 120,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "永遠亭",
+          "theme_color": "#db2777",
+          "char_gender": "W",
           "canon_profile": "東方Project『永夜抄』に登場する「因幡てゐ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "因幡てゐ",
@@ -497,7 +553,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 120,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "永遠亭",
+          "theme_color": "#9d174d",
+          "char_gender": "W",
           "canon_profile": "東方Project『永夜抄』に登場する「蓬莱山輝夜」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "蓬莱山輝夜",
@@ -514,7 +572,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 100,
           "aq1_fsc": 120,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "田舎道",
+          "theme_color": "#b91c1c",
+          "char_gender": "W",
           "canon_profile": "迷いの竹林の蓬莱人。一人称は「私」または「俺」。ぶっきらぼうでサバサバしているが情に厚く義理堅い。",
           "aliases": [
             "藤原妹紅",
@@ -531,7 +591,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 80,
           "aq1_fsc": 120,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "永遠亭",
+          "theme_color": "#7e22ce",
+          "char_gender": "W",
           "canon_profile": "永遠亭の月の兎。一人称は「私」。真面目で常識人、周囲に振り回されやすい苦労人。",
           "aliases": [
             "鈴仙・優曇華院・イナバ",
@@ -555,6 +617,8 @@
           "aq1_spd": 115,
           "aq1_fsc": 90,
           "default_bg_keyword": "守矢神社",
+          "theme_color": "#5b21b6",
+          "char_gender": "W",
           "canon_profile": "東方Project『風神録』に登場する「八坂神奈子」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "八坂神奈子",
@@ -572,6 +636,8 @@
           "aq1_spd": 130,
           "aq1_fsc": 95,
           "default_bg_keyword": "守矢神社",
+          "theme_color": "#15803d",
+          "char_gender": "W",
           "canon_profile": "守矢神社の風祝（外の世界出身の現人神）。一人称は「私」。礼儀正しく明るい常識人だが、奇跡やロボの話になると熱くなる。",
           "aliases": [
             "東風谷早苗",
@@ -588,7 +654,9 @@
           "aq1_voice": "jgr",
           "aq1_spd": 105,
           "aq1_fsc": 105,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "玄武の沢",
+          "theme_color": "#0284c7",
+          "char_gender": "W",
           "canon_profile": "東方Project『風神録』に登場する「河城にとり」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "河城にとり",
@@ -606,6 +674,8 @@
           "aq1_spd": 80,
           "aq1_fsc": 175,
           "default_bg_keyword": "守矢神社",
+          "theme_color": "#0f766e",
+          "char_gender": "W",
           "canon_profile": "東方Project『風神録』に登場する「洩矢諏訪子」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "洩矢諏訪子",
@@ -622,7 +692,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 120,
           "aq1_fsc": 110,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#9a3412",
+          "char_gender": "W",
           "canon_profile": "東方Project『風神録』に登場する「犬走椛」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "犬走椛",
@@ -639,7 +711,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 90,
           "aq1_fsc": 118,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "玄武の沢",
+          "theme_color": "#115e59",
+          "char_gender": "W",
           "canon_profile": "東方Project『風神録』に登場する「鍵山雛」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "鍵山雛",
@@ -662,7 +736,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 75,
           "aq1_fsc": 181,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "地霊殿",
+          "theme_color": "#0d7a52",
+          "char_gender": "W",
           "canon_profile": "無意識を操るさとりの妹。一人称は「私」。無邪気で自由奔放、予測不能な明るさを持つ。",
           "aliases": [
             "古明地こいし",
@@ -678,7 +754,9 @@
           "aq1_voice": "jgr",
           "aq1_spd": 115,
           "aq1_fsc": 125,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "地霊殿",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "地霊殿の主で心を読む覚（さとり）。一人称は「私」。穏やかで落ち着いた丁寧な口調、動物好き。",
           "aliases": [
             "古明地さとり",
@@ -695,7 +773,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 105,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "地霊殿",
+          "theme_color": "#b91c1c",
+          "char_gender": "W",
           "canon_profile": "東方Project『地霊殿』に登場する「星熊勇儀」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "星熊勇儀",
@@ -711,7 +791,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 80,
           "aq1_fsc": 130,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "地霊殿",
+          "theme_color": "#15803d",
+          "char_gender": "W",
           "canon_profile": "東方Project『地霊殿』に登場する「水橋パルスィ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "水橋パルスィ",
@@ -729,7 +811,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 130,
           "aq1_fsc": 125,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "地霊殿",
+          "theme_color": "#b91c1c",
+          "char_gender": "W",
           "canon_profile": "東方Project『地霊殿』に登場する「火焔猫燐」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "火焔猫燐",
@@ -747,7 +831,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 80,
           "aq1_fsc": 170,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "地霊殿",
+          "theme_color": "#b45309",
+          "char_gender": "W",
           "canon_profile": "東方Project『地霊殿』に登場する「霊烏路空」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "霊烏路空",
@@ -765,7 +851,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 110,
           "aq1_fsc": 115,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "地霊殿",
+          "theme_color": "#78350f",
+          "char_gender": "W",
           "canon_profile": "東方Project『地霊殿』に登場する「黒谷ヤマメ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "黒谷ヤマメ",
@@ -788,7 +876,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 90,
           "aq1_fsc": 115,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#475569",
+          "char_gender": "W",
           "canon_profile": "東方Project『星蓮船』に登場する「ナズーリン」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "ナズーリン",
@@ -804,7 +894,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 110,
           "aq1_fsc": 130,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#0284c7",
+          "char_gender": "W",
           "canon_profile": "東方Project『星蓮船』に登場する「多々良小傘」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "多々良小傘",
@@ -821,7 +913,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 120,
           "aq1_fsc": 110,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#9a5b00",
+          "char_gender": "W",
           "canon_profile": "東方Project『星蓮船』に登場する「寅丸星」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "寅丸星",
@@ -838,7 +932,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 100,
           "aq1_fsc": 180,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#581c87",
+          "char_gender": "W",
           "canon_profile": "東方Project『星蓮船』に登場する「封獣ぬえ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "封獣ぬえ",
@@ -854,7 +950,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 100,
           "aq1_fsc": 132,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#0f4c81",
+          "char_gender": "W",
           "canon_profile": "東方Project『星蓮船』に登場する「村紗水蜜」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "村紗水蜜",
@@ -871,7 +969,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 102,
           "aq1_fsc": 97,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#6d28d9",
+          "char_gender": "W",
           "canon_profile": "東方Project『星蓮船』に登場する「聖白蓮」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "聖白蓮",
@@ -888,7 +988,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 65,
           "aq1_fsc": 145,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#4338ca",
+          "char_gender": "W",
           "canon_profile": "東方Project『星蓮船』に登場する「雲居一輪」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "雲居一輪",
@@ -911,7 +1013,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 93,
           "aq1_fsc": 112,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "和風の家(日中)",
+          "theme_color": "#78350f",
+          "char_gender": "W",
           "canon_profile": "東方Project『神霊廟』に登場する「二ッ岩マミゾウ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "二ッ岩マミゾウ",
@@ -928,7 +1032,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 70,
           "aq1_fsc": 165,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#047857",
+          "char_gender": "W",
           "canon_profile": "東方Project『神霊廟』に登場する「幽谷響子」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "幽谷響子",
@@ -944,7 +1050,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 110,
           "aq1_fsc": 123,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#0369a1",
+          "char_gender": "W",
           "canon_profile": "東方Project『神霊廟』に登場する「物部布都」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "物部布都",
@@ -963,7 +1071,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 130,
           "aq1_fsc": 103,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#6d28d9",
+          "char_gender": "W",
           "canon_profile": "東方Project『神霊廟』に登場する「豊聡耳神子」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "豊聡耳神子",
@@ -984,7 +1094,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "東方Project『輝針城』に登場する「九十九八橋」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "九十九八橋"
@@ -999,7 +1111,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#9a5b00",
+          "char_gender": "W",
           "canon_profile": "東方Project『輝針城』に登場する「九十九弁々」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "九十九弁々"
@@ -1014,7 +1128,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 92,
           "aq1_fsc": 158,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#be123c",
+          "char_gender": "W",
           "canon_profile": "東方Project『輝針城』に登場する「少名針妙丸」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "少名針妙丸",
@@ -1034,7 +1150,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 110,
           "aq1_fsc": 133,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#1e3a8a",
+          "char_gender": "W",
           "canon_profile": "東方Project『輝針城』に登場する「鬼人正邪」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "鬼人正邪",
@@ -1056,7 +1174,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 105,
           "aq1_fsc": 155,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#a21caf",
+          "char_gender": "W",
           "canon_profile": "東方Project『紺珠伝』に登場する「クラウンピース」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "クラウンピース",
@@ -1082,7 +1202,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 83,
           "aq1_fsc": 140,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "博麗神社",
+          "theme_color": "#0d9488",
+          "char_gender": "W",
           "canon_profile": "東方Project『天空璋』に登場する「高麗野あうん」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "高麗野あうん",
@@ -1109,7 +1231,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 115,
           "aq1_fsc": 120,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#0f766e",
+          "char_gender": "W",
           "canon_profile": "東方Project『鬼形獣』に登場する「吉弔八千慧」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "吉弔八千慧",
@@ -1125,7 +1249,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 110,
           "aq1_fsc": 140,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#0f766e",
+          "char_gender": "W",
           "canon_profile": "東方Project『鬼形獣』に登場する「埴安神袿姫」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "埴安神袿姫",
@@ -1141,7 +1267,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 90,
           "aq1_fsc": 160,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#7e22ce",
+          "char_gender": "W",
           "canon_profile": "東方Project『鬼形獣』に登場する「庭渡久侘歌」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "庭渡久侘歌",
@@ -1157,7 +1285,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 90,
           "aq1_fsc": 160,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "玄武の沢",
+          "theme_color": "#15803d",
+          "char_gender": "W",
           "canon_profile": "東方Project『鬼形獣』に登場する「戎瓔花」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "戎瓔花",
@@ -1174,7 +1304,9 @@
           "aq1_voice": "jgr",
           "aq1_spd": 80,
           "aq1_fsc": 160,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#0f766e",
+          "char_gender": "W",
           "canon_profile": "東方Project『鬼形獣』に登場する「杖刀偶磨弓」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "杖刀偶磨弓",
@@ -1190,7 +1322,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 110,
           "aq1_fsc": 120,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "玄武の沢",
+          "theme_color": "#0f766e",
+          "char_gender": "W",
           "canon_profile": "東方Project『鬼形獣』に登場する「牛崎潤美」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "牛崎潤美",
@@ -1206,7 +1340,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 70,
           "aq1_fsc": 180,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "東方Project『鬼形獣』に登場する「驪駒早鬼」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "驪駒早鬼",
@@ -1227,7 +1363,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 85,
           "aq1_fsc": 140,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#4338ca",
+          "char_gender": "W",
           "canon_profile": "東方Project『虹龍洞』に登場する「天弓千亦」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "天弓千亦",
@@ -1243,7 +1381,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 80,
           "aq1_fsc": 160,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#047857",
+          "char_gender": "W",
           "canon_profile": "東方Project『虹龍洞』に登場する「姫虫百々世」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "姫虫百々世",
@@ -1259,7 +1399,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 90,
           "aq1_fsc": 150,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#047857",
+          "char_gender": "W",
           "canon_profile": "東方Project『虹龍洞』に登場する「山城たかね」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "山城たかね",
@@ -1275,7 +1417,9 @@
           "aq1_voice": "jgr",
           "aq1_spd": 90,
           "aq1_fsc": 150,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#7e22ce",
+          "char_gender": "W",
           "canon_profile": "東方Project『虹龍洞』に登場する「玉造魅須丸」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "玉造魅須丸",
@@ -1291,7 +1435,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 90,
           "aq1_fsc": 130,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#047857",
+          "char_gender": "W",
           "canon_profile": "東方Project『虹龍洞』に登場する「菅牧典」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "菅牧典",
@@ -1307,7 +1453,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 80,
           "aq1_fsc": 180,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#9d174d",
+          "char_gender": "W",
           "canon_profile": "東方Project『虹龍洞』に登場する「豪徳寺ミケ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "豪徳寺ミケ",
@@ -1323,7 +1471,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 93,
           "aq1_fsc": 116,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#15803d",
+          "char_gender": "W",
           "canon_profile": "東方Project『虹龍洞』に登場する「飯綱丸龍」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "飯綱丸龍",
@@ -1339,7 +1489,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 110,
           "aq1_fsc": 110,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "東方Project『虹龍洞』に登場する「駒草山如」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "駒草山如",
@@ -1361,7 +1513,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 85,
           "aq1_fsc": 140,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#4338ca",
+          "char_gender": "W",
           "canon_profile": "東方Project『獣王園』に登場する「三頭慧ノ子」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "三頭慧ノ子",
@@ -1386,7 +1540,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#4338ca",
+          "char_gender": "W",
           "canon_profile": "東方Project『錦上京』に登場する「ユイマン・浅間」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "ユイマン・浅間"
@@ -1401,7 +1557,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#1e40af",
+          "char_gender": "W",
           "canon_profile": "東方Project『錦上京』に登場する「塵塚ウバメ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "塵塚ウバメ"
@@ -1416,7 +1574,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#4338ca",
+          "char_gender": "W",
           "canon_profile": "東方Project『錦上京』に登場する「封獣チミ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "封獣チミ"
@@ -1431,7 +1591,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#6d28d9",
+          "char_gender": "W",
           "canon_profile": "東方Project『錦上京』に登場する「渡里ニナ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "渡里ニナ"
@@ -1446,7 +1608,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "東方Project『錦上京』に登場する「磐永阿梨夜」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "磐永阿梨夜"
@@ -1461,7 +1625,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#9d174d",
+          "char_gender": "W",
           "canon_profile": "東方Project『錦上京』に登場する「道神馴子」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "道神馴子"
@@ -1481,7 +1647,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#7e22ce",
+          "char_gender": "N",
           "canon_profile": "東方Project『萃夢想、緋想天、心綺楼、深秘録、憑依華、剛欲異聞』に登場する「ヒソウテンソク」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "ヒソウテンソク"
@@ -1496,7 +1664,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#047857",
+          "char_gender": "M",
           "canon_profile": "東方Project『萃夢想、緋想天、心綺楼、深秘録、憑依華、剛欲異聞』に登場する「大ナマズ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "大ナマズ"
@@ -1516,7 +1686,9 @@
           "aq1_voice": "jgr",
           "aq1_spd": 125,
           "aq1_fsc": 120,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "霧の湖",
+          "theme_color": "#c2410c",
+          "char_gender": "W",
           "canon_profile": "東方Project『三月精』に登場する「サニーミルク」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "サニーミルク",
@@ -1532,7 +1704,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 60,
           "aq1_fsc": 150,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "霧の湖",
+          "theme_color": "#1d4ed8",
+          "char_gender": "W",
           "canon_profile": "東方Project『三月精』に登場する「スターサファイア」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "スターサファイア",
@@ -1548,7 +1722,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 120,
           "aq1_fsc": 125,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "霧の湖",
+          "theme_color": "#854d0e",
+          "char_gender": "W",
           "canon_profile": "東方Project『三月精』に登場する「ルナチャイルド」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "ルナチャイルド",
@@ -1569,7 +1745,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "永遠亭",
+          "theme_color": "#047857",
+          "char_gender": "W",
           "canon_profile": "東方Project『儚月抄』に登場する「モブ玉兎」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "モブ玉兎"
@@ -1584,7 +1762,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "霧の湖",
+          "theme_color": "#4338ca",
+          "char_gender": "W",
           "canon_profile": "東方Project『儚月抄』に登場する「雨の妖精」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "雨の妖精"
@@ -1604,7 +1784,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "鈴奈庵",
+          "theme_color": "#0f766e",
+          "char_gender": "M",
           "canon_profile": "東方Project『鈴奈庵』に登場する「易者」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "易者"
@@ -1619,7 +1801,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "鈴奈庵",
+          "theme_color": "#4338ca",
+          "char_gender": "N",
           "canon_profile": "東方Project『鈴奈庵』に登場する「蟒蛇」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "蟒蛇"
@@ -1639,7 +1823,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "和風の家(日中)",
+          "theme_color": "#047857",
+          "char_gender": "W",
           "canon_profile": "東方Project『未分類』に登場する「テレワーク座敷童」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "テレワーク座敷童"
@@ -1654,7 +1840,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "和風の家(日中)",
+          "theme_color": "#6d28d9",
+          "char_gender": "W",
           "canon_profile": "東方Project『未分類』に登場する「モブ狸」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "モブ狸"
@@ -1669,7 +1857,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#1e40af",
+          "char_gender": "W",
           "canon_profile": "東方Project『未分類』に登場する「ヴィンカワーズ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "ヴィンカワーズ"
@@ -1684,7 +1874,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#047857",
+          "char_gender": "W",
           "canon_profile": "東方Project『未分類』に登場する「冴月麟」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "冴月麟"
@@ -1699,7 +1891,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "鈴奈庵",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "東方Project『未分類』に登場する「名無しの本読み妖怪」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "名無しの本読み妖怪"
@@ -1714,7 +1908,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "鯨呑亭_昼",
+          "theme_color": "#0f766e",
+          "char_gender": "W",
           "canon_profile": "東方Project『未分類』に登場する「奥野田美宵」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "奥野田美宵"
@@ -1729,7 +1925,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "東方Project『未分類』に登場する「宮出口瑞霊」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "宮出口瑞霊"
@@ -1744,7 +1942,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "玄武の沢",
+          "theme_color": "#0284c7",
+          "char_gender": "W",
           "canon_profile": "東方Project『未分類』に登場する「河城みとり」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "河城みとり"
@@ -1759,7 +1959,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#0f766e",
+          "char_gender": "W",
           "canon_profile": "東方Project『未分類』に登場する「瀬笈葉」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "瀬笈葉"
@@ -1779,7 +1981,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#4338ca",
+          "char_gender": "W",
           "canon_profile": "東方Project『靈異伝』に登場する「Elis」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "Elis"
@@ -1794,7 +1998,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#7e22ce",
+          "char_gender": "W",
           "canon_profile": "東方Project『靈異伝』に登場する「Konngara」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "Konngara"
@@ -1809,7 +2015,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#9d174d",
+          "char_gender": "N",
           "canon_profile": "東方Project『靈異伝』に登場する「SinGyoku」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "SinGyoku"
@@ -1824,7 +2032,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#be185d",
+          "char_gender": "N",
           "canon_profile": "東方Project『靈異伝』に登場する「YuugenMagan」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "YuugenMagan"
@@ -1839,7 +2049,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#0369a1",
+          "char_gender": "W",
           "canon_profile": "東方Project『靈異伝』に登場する「kikuri」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "kikuri"
@@ -1854,7 +2066,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#1e40af",
+          "char_gender": "W",
           "canon_profile": "東方Project『靈異伝』に登場する「sariel」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "sariel"
@@ -1869,7 +2083,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "博麗神社",
+          "theme_color": "#c93b3b",
+          "char_gender": "W",
           "canon_profile": "東方Project『靈異伝』に登場する「博麗靈夢」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "博麗靈夢"
@@ -1889,7 +2105,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#6d28d9",
+          "char_gender": "W",
           "canon_profile": "東方Project『封魔録』に登場する「明羅」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "明羅"
@@ -1904,7 +2122,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "博麗神社",
+          "theme_color": "#0369a1",
+          "char_gender": "M",
           "canon_profile": "東方Project『封魔録』に登場する「玄爺」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "玄爺"
@@ -1919,7 +2139,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#1e40af",
+          "char_gender": "W",
           "canon_profile": "東方Project『封魔録』に登場する「里香」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "里香"
@@ -1939,7 +2161,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "東方Project『夢時空』に登場する「エレン」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "エレン"
@@ -1954,7 +2178,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#9a5b00",
+          "char_gender": "W",
           "canon_profile": "東方Project『夢時空』に登場する「カナ・アナベラル」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "カナ・アナベラル"
@@ -1969,7 +2195,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "和風の家(日中)",
+          "theme_color": "#1e40af",
+          "char_gender": "W",
           "canon_profile": "東方Project『夢時空』に登場する「小兎姫」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "小兎姫"
@@ -1984,7 +2212,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "研究室",
+          "theme_color": "#15803d",
+          "char_gender": "W",
           "canon_profile": "東方Project『夢時空』に登場する「朝倉理香子」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "朝倉理香子"
@@ -2004,7 +2234,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#1e40af",
+          "char_gender": "W",
           "canon_profile": "東方Project『幻想郷』に登場する「くるみ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "くるみ"
@@ -2019,7 +2251,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#1e40af",
+          "char_gender": "W",
           "canon_profile": "東方Project『幻想郷』に登場する「エリー」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "エリー"
@@ -2034,7 +2268,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#9d174d",
+          "char_gender": "W",
           "canon_profile": "東方Project『幻想郷』に登場する「オレンジ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "オレンジ"
@@ -2054,7 +2290,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "東方Project『怪綺談』に登場する「サラ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "サラ"
@@ -2069,7 +2307,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#6d28d9",
+          "char_gender": "W",
           "canon_profile": "東方Project『怪綺談』に登場する「マイ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "マイ"
@@ -2084,7 +2324,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#6d28d9",
+          "char_gender": "W",
           "canon_profile": "東方Project『怪綺談』に登場する「ユキ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "ユキ"
@@ -2099,7 +2341,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "東方Project『怪綺談』に登場する「ルイズ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "ルイズ"
@@ -2114,7 +2358,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 108,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#4338ca",
+          "char_gender": "W",
           "canon_profile": "東方Project『怪綺談』に登場する「夢子」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "夢子"
@@ -2134,7 +2380,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 90,
           "aq1_fsc": 125,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#1e40af",
+          "char_gender": "W",
           "canon_profile": "東方Project『旧作』に登場する「神綺・魅魔・夢美(旧作組)」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "神綺・魅魔・夢美(旧作組)",
@@ -2163,7 +2411,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 99,
           "aq1_fsc": 130,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "鈴奈庵",
+          "theme_color": "#9a3412",
+          "char_gender": "W",
           "canon_profile": "東方Project『書籍・未分類』に登場する「本居小鈴」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "本居小鈴",
@@ -2180,7 +2430,9 @@
           "aq1_voice": "m1",
           "aq1_spd": 100,
           "aq1_fsc": 105,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "和風の家(日中)",
+          "theme_color": "#0f766e",
+          "char_gender": "M",
           "canon_profile": "東方Project『書籍・未分類』に登場する「森近霖之助」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "森近霖之助",
@@ -2197,7 +2449,9 @@
           "aq1_voice": "m2",
           "aq1_spd": 110,
           "aq1_fsc": 130,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#6d28d9",
+          "char_gender": "M",
           "canon_profile": "東方Project『書籍・未分類』に登場する「罪袋」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "罪袋",
@@ -2215,7 +2469,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 140,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "華扇の屋敷_昼",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "東方Project『書籍・未分類』に登場する「茨木華扇」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "茨木華扇",
@@ -2237,7 +2493,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 105,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "部室(昼)",
+          "theme_color": "#5b21b6",
+          "char_gender": "W",
           "canon_profile": "東方Project『秘封・儚月抄』に登場する「宇佐見蓮子&マエリベリー・ハーン」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "宇佐見蓮子&マエリベリー・ハーン",
@@ -2264,7 +2522,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 100,
           "aq1_fsc": 105,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#7e22ce",
+          "char_gender": "W",
           "canon_profile": "東方Project『花映塚・文花帖』に登場する「メディスン・メランコリー」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "メディスン・メランコリー",
@@ -2280,7 +2540,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 87,
           "aq1_fsc": 117,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#1e3a8a",
+          "char_gender": "W",
           "canon_profile": "東方Project『花映塚・文花帖』に登場する「四季映姫・ヤマザナドゥ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "四季映姫・ヤマザナドゥ",
@@ -2298,7 +2560,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 84,
           "aq1_fsc": 121,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#7e22ce",
+          "char_gender": "W",
           "canon_profile": "東方Project『花映塚・文花帖』に登場する「姫海棠はたて」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "姫海棠はたて",
@@ -2315,7 +2579,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 100,
           "aq1_fsc": 125,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#7f1d1d",
+          "char_gender": "W",
           "canon_profile": "東方Project『花映塚・文花帖』に登場する「射命丸文」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "射命丸文",
@@ -2334,7 +2600,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 100,
           "aq1_fsc": 129,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "荘厳な峡谷",
+          "theme_color": "#be123c",
+          "char_gender": "W",
           "canon_profile": "東方Project『花映塚・文花帖』に登場する「小野塚小町」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "小野塚小町",
@@ -2351,7 +2619,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 100,
           "aq1_fsc": 160,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#15803d",
+          "char_gender": "W",
           "canon_profile": "東方Project『花映塚・文花帖』に登場する「風見幽香」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "風見幽香",
@@ -2373,7 +2643,9 @@
           "aq1_voice": "imd1",
           "aq1_spd": 100,
           "aq1_fsc": 150,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#9a5b00",
+          "char_gender": "W",
           "canon_profile": "東方Project『黄昏作品』に登場する「伊吹萃香」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "伊吹萃香",
@@ -2390,7 +2662,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 80,
           "aq1_fsc": 150,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#9a5b00",
+          "char_gender": "W",
           "canon_profile": "東方Project『黄昏作品』に登場する「依神女苑」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "依神女苑",
@@ -2408,7 +2682,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 70,
           "aq1_fsc": 140,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "魔法の森",
+          "theme_color": "#1d4ed8",
+          "char_gender": "W",
           "canon_profile": "東方Project『黄昏作品』に登場する「依神紫苑」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "依神紫苑",
@@ -2424,7 +2700,9 @@
           "aq1_voice": "f2",
           "aq1_spd": 75,
           "aq1_fsc": 134,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "妖怪の山",
+          "theme_color": "#0369a1",
+          "char_gender": "W",
           "canon_profile": "東方Project『黄昏作品』に登場する「比那名居天子」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "比那名居天子",
@@ -2442,7 +2720,9 @@
           "aq1_voice": "f1",
           "aq1_spd": 70,
           "aq1_fsc": 130,
-          "default_bg_keyword": "神社",
+          "default_bg_keyword": "和風の家(日中)",
+          "theme_color": "#be185d",
+          "char_gender": "W",
           "canon_profile": "東方Project『黄昏作品』に登場する「秦こころ」。原作の世界観・口調・一人称に忠実に振る舞う。",
           "aliases": [
             "秦こころ",
@@ -3115,6 +3395,13 @@
         "label": "ゆったり揺れる（甘え・リラックス）",
         "duration_ms": 950,
         "desc": "安心しきって左右にふわりと体を揺らす"
+      },
+      {
+        "id": "sway_slow",
+        "category": "感情・強調",
+        "label": "ゆっくり揺れる（髪・全身）",
+        "duration_ms": 4200,
+        "desc": "そよ風やリラックスした空気の中で、髪や全身が左右に小さくゆっくり揺れる"
       },
       {
         "id": "lean_in",

@@ -1,0 +1,51 @@
+# =============================================================================
+# Touhou-Renai-Simulator — Public Repository .gitignore
+# ローカル統合フォルダ内の非公開資産（サーバー本体・機密・内部資料）を除外
+# =============================================================================
+
+# --- 非公開サーバー・内部設計資料（ローカル専用・GitHub非公開） ---
+server/
+docs/
+
+# --- 機密情報・認証キー（二重防御） ---
+.env
+.env.*
+!.env.example
+secrets/
+client_secret*.json
+*.pem
+*.key
+
+# --- AquesTalk バイナリ・辞書本体（無断頒布防止のため同梱厳禁） ---
+*.so
+*.so.*
+*.dll
+*.dylib
+*.phont
+aqdic.bin
+aq_user.dic
+
+# --- データベース・ローカル実行データ・キャッシュ ---
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+client/saves/
+client/web/starter_assets/
+
+# --- Python / 仮想環境 ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# --- OS / エディタ一時ファイル ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

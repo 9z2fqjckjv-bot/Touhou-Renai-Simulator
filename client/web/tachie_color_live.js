@@ -19,6 +19,12 @@
     cyber: { hue: 22, sat: 145, bri: 4, con: 18, temp: -28, css: "" },
     pastel: { hue: 4, sat: 82, bri: 12, con: -12, temp: 10, css: "" },
     horror: { hue: 95, sat: 130, bri: -18, con: 28, temp: -35, css: "" },
+    warm: { hue: -3, sat: 108, bri: 2, con: 4, temp: 22, css: "" },
+    cold: { hue: 6, sat: 90, bri: -6, con: 8, temp: -26, css: "" },
+    cool: { hue: 6, sat: 92, bri: -4, con: 6, temp: -22, css: "" },
+    vivid: { hue: 0, sat: 122, bri: 2, con: 10, temp: 4, css: "" },
+    night: { hue: 10, sat: 88, bri: -10, con: 10, temp: -34, css: "" },
+    evening: { hue: -6, sat: 118, bri: -4, con: 8, temp: 34, css: "sepia(0.18) saturate(1.2)" },
   };
 
   function defaultProfile() {
@@ -128,14 +134,9 @@
       return parts.join(" ");
     }
 
-    async applyRulesToBlob(rawBlob, srcTag, profile) {
+    async applyRulesToNewBlob(rawBlob, profile) {
       const rules = (profile && Array.isArray(profile.rules)) ? profile.rules.filter((r) => r && r.srcHex && r.dstHex) : [];
       if (!rules.length || !rawBlob) return null;
-
-      const sig = `${srcTag}|${JSON.stringify(rules)}`;
-      if (sig === this._cacheKey && this._cachedBlobUrl) {
-        return this._cachedBlobUrl;
-      }
 
       const bmpUrl = URL.createObjectURL(rawBlob);
       try {
@@ -189,15 +190,27 @@
         }
 
         ctx.putImageData(imgData, 0, 0);
-        const outBlob = await new Promise((res) => this._offCanvas.toBlob(res, "image/png"));
-        if (!outBlob) return null;
-        if (this._cachedBlobUrl) URL.revokeObjectURL(this._cachedBlobUrl);
-        this._cachedBlobUrl = URL.createObjectURL(outBlob);
-        this._cacheKey = sig;
-        return this._cachedBlobUrl;
+        return await new Promise((res) => this._offCanvas.toBlob(res, "image/png"));
       } finally {
         URL.revokeObjectURL(bmpUrl);
       }
+    }
+
+    async applyRulesToBlob(rawBlob, srcTag, profile) {
+      const rules = (profile && Array.isArray(profile.rules)) ? profile.rules.filter((r) => r && r.srcHex && r.dstHex) : [];
+      if (!rules.length || !rawBlob) return null;
+
+      const sig = `${srcTag}|${JSON.stringify(rules)}`;
+      if (sig === this._cacheKey && this._cachedBlobUrl) {
+        return this._cachedBlobUrl;
+      }
+
+      const outBlob = await this.applyRulesToNewBlob(rawBlob, profile);
+      if (!outBlob) return null;
+      if (this._cachedBlobUrl) URL.revokeObjectURL(this._cachedBlobUrl);
+      this._cachedBlobUrl = URL.createObjectURL(outBlob);
+      this._cacheKey = sig;
+      return this._cachedBlobUrl;
     }
   }
 

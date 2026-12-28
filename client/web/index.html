@@ -9,6 +9,12 @@
 </head>
 <body>
   <div id="app">
+    <!-- AI処理中 左上読み込みインジケーター（初期設定時と同じくるくる回る円マーク） -->
+    <div id="ai-busy-indicator" class="ai-busy-indicator hidden" role="status" aria-live="polite">
+      <div class="dotted-spinner ai-corner-spinner" aria-hidden="true"></div>
+      <span id="ai-busy-text" class="ai-busy-text">AI処理中…</span>
+    </div>
+
     <!-- ==================== 共通スピナー画面 (Slide 11, 12, 16, 23, 24, 25) ==================== -->
     <section id="screen-loading" class="screen sky-bg active">
       <div class="center-stack">
@@ -31,6 +37,7 @@
       <div class="center-stack wide">
         <h1 class="sky-title">以下のボタンを押し、認証をしてください。</h1>
         <div class="row-btns" style="margin-top:0;flex-wrap:wrap">
+          <button id="btn-local-llm-quick" class="action-btn local-llm-action">🖥️ ローカルLLM (Ollama) で始める</button>
           <button id="btn-auth-start" class="action-btn">認証開始（サーバー連携） ↗</button>
           <button id="btn-standalone-quick" class="action-btn secondary-action">⚡ APIキー・単体モードで始める</button>
           <button id="btn-open-load-modal-auth" class="action-btn secondary-action">📂 セーブデータを読み込む</button>
@@ -40,17 +47,17 @@
         <!-- 利用者PC上のローカル素材フォルダ設定パネル -->
         <div class="local-assets-card">
           <div class="assets-card-head">
-            <strong>📁 ローカル素材フォルダ設定（PC内の立ち絵・背景・効果音を直接参照）</strong>
+            <strong>📁 ローカル素材フォルダ設定（PC内の立ち絵・背景・効果音・BGMを直接参照）</strong>
             <span id="assets-detect-badge" class="assets-badge">確認中…</span>
           </div>
           <div class="assets-input-row">
-            <input id="input-assets-root" type="text" placeholder="立ち絵・背景・効果音を配置した親フォルダパス">
+            <input id="input-assets-root" type="text" placeholder="立ち絵・背景・効果音・BGMを配置した親フォルダパス">
             <button id="btn-browse-assets" class="mini-btn" title="フォルダ選択ダイアログを開く">参照…</button>
             <button id="btn-save-assets" class="mini-btn">適用・再読込</button>
             <button id="btn-open-assets" class="mini-btn secondary" title="配置先フォルダをファイルマネージャーで開く">フォルダを開く</button>
           </div>
           <details class="assets-advanced">
-            <summary>立ち絵・背景・効果音フォルダを別々に指定する場合</summary>
+            <summary>立ち絵・背景・効果音・BGMフォルダを別々に指定する場合</summary>
             <div class="assets-sub-grid">
               <label>立ち絵フォルダ:</label>
               <input id="input-portraits-override" type="text" placeholder="未入力時は親フォルダ内の「はるか式立ち絵」「立ち絵」を自動参照">
@@ -58,6 +65,8 @@
               <input id="input-bgs-override" type="text" placeholder="未入力時は親フォルダ内の「背景」を自動参照">
               <label>効果音フォルダ:</label>
               <input id="input-se-override" type="text" placeholder="未入力時は「効果音」フォルダ自動参照（内蔵シンセSE 20種も常時有効）">
+              <label>BGMフォルダ:</label>
+              <input id="input-bgm-override" type="text" placeholder="未入力時は「BGM」「音楽」自動参照（内蔵17曲＆AI作曲も常時有効）">
             </div>
           </details>
         </div>
@@ -119,12 +128,38 @@
               <button id="btn-char-next" class="arrow-btn" title="下矢印キー">↓</button>
             </div>
             <div class="gender-row">
-              <button id="btn-gender-m" class="gender-opt active">M：男</button>
-              <button id="btn-gender-w" class="gender-opt">W：女</button>
+              <button id="btn-gender-m" type="button" class="gender-opt active">M：男</button>
+              <button id="btn-gender-w" type="button" class="gender-opt">W：女</button>
+            </div>
+            <div class="gender-filter-row">
+              <button id="btn-toggle-hide-same-gender" type="button" class="gender-filter-btn active" aria-pressed="true" title="主人公と同性のキャラクターを自動で一覧から非表示にします（クリックでON/OFF切替）">
+                <span id="icon-hide-same-gender" class="gf-dot">●</span>
+                <span id="label-hide-same-gender">同性キャラ非表示: ON</span>
+              </button>
             </div>
           </div>
 
-          <div class="row-btns" style="margin-top:24px;flex-wrap:wrap">
+          <div class="aphrodisiac-card aphrodisiac-card-setup" data-aph-theme="normal">
+            <div class="aph-head">
+              <span class="aph-title">🧪 媚薬（シチュエーション・難易度）</span>
+              <span id="lbl-aph-char-badge" class="aph-badge">0% ・ 標準</span>
+            </div>
+            <div class="aph-slider-row">
+              <span class="aph-end-lbl neg">-100%</span>
+              <input id="rng-aph-char" class="aph-range" type="range" min="-100" max="100" step="1" value="0" aria-label="媚薬の量 (-100%〜+100%)">
+              <span class="aph-end-lbl pos">+100%</span>
+            </div>
+            <div class="aph-presets">
+              <button type="button" class="aph-preset-btn" data-aph-set="-100">💔 -100% 絶望</button>
+              <button type="button" class="aph-preset-btn" data-aph-set="-50">⛈️ -50%</button>
+              <button type="button" class="aph-preset-btn active" data-aph-set="0">⚖️ 0% 標準</button>
+              <button type="button" class="aph-preset-btn" data-aph-set="50">💗 +50%</button>
+              <button type="button" class="aph-preset-btn" data-aph-set="100">💍 +100% 結婚式直前</button>
+            </div>
+            <p id="lbl-aph-char-desc" class="aph-desc">0%：従来どおりの標準バランス（初期親密度 15%）で遊べます。</p>
+          </div>
+
+          <div class="row-btns" style="margin-top:16px;flex-wrap:wrap">
             <button id="btn-char-confirm" class="action-btn">決定して次へ</button>
             <button id="btn-open-tachie-char" class="action-btn small secondary-action">🌸 立ち絵スタジオ・色変え</button>
             <button id="btn-open-load-modal-char" class="action-btn small secondary-action">📂 セーブ読込</button>
@@ -172,20 +207,84 @@
           </div>
         </div>
 
-        <div class="row-btns" style="margin-top:20px;flex-wrap:wrap">
-          <button id="btn-mode-purchase" class="action-btn wide-btn">プロンプト購入で進む</button>
-          <button id="btn-mode-apikey" class="action-btn wide-btn">GeminiAPIキーで指定</button>
+        <div class="aphrodisiac-card aphrodisiac-card-aimode" data-aph-theme="normal">
+          <div class="aph-head">
+            <span class="aph-title">🧪 媚薬設定（-100% 絶望・超高難度 ⇄ 0% 従来どおり ⇄ +100% あとひと押しで結婚式）</span>
+            <span id="lbl-aph-aimode-badge" class="aph-badge">0% ・ 標準</span>
+          </div>
+          <div class="aph-slider-row">
+            <span class="aph-end-lbl neg">-100%</span>
+            <input id="rng-aph-aimode" class="aph-range" type="range" min="-100" max="100" step="1" value="0" aria-label="媚薬の量 (-100%〜+100%)">
+            <span class="aph-end-lbl pos">+100%</span>
+          </div>
+          <div class="aph-presets">
+            <button type="button" class="aph-preset-btn" data-aph-set="-100">💔 -100% 絶望・修羅場</button>
+            <button type="button" class="aph-preset-btn" data-aph-set="-50">⛈️ -50% 波乱</button>
+            <button type="button" class="aph-preset-btn active" data-aph-set="0">⚖️ 0% 従来どおり</button>
+            <button type="button" class="aph-preset-btn" data-aph-set="50">💗 +50% 甘々</button>
+            <button type="button" class="aph-preset-btn" data-aph-set="100">💍 +100% 結婚式チート</button>
+          </div>
+          <p id="lbl-aph-aimode-desc" class="aph-desc">0%：従来どおりの標準バランス（初期親密度 15%）で遊べます。</p>
         </div>
 
-        <div id="apikey-panel" class="apikey-box hidden">
-          <p class="apikey-note">APIキーはあなたのPC内にのみローカル保存されます（※会話の自由入力 ＆ 会話連動の自動背景AI生成はAPIキー利用時のみ有効）。</p>
-          <input id="input-gemini-key" class="sky-input" type="password" placeholder="AIza... (入力すると自由入力＆高精度AI背景・対話が有効)">
-          <label style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;font-size:14px;cursor:pointer">
-            <input id="chk-auto-bg-gen" type="checkbox" checked>
-            <span>🖼️ 会話の場面に合うローカル背景がない時、会話内容に忠実な背景をAI自動生成する</span>
-          </label>
+        <div class="row-btns" style="margin-top:16px;flex-wrap:wrap">
+          <button id="btn-mode-local-llm" class="action-btn wide-btn local-llm-action">🖥️ ローカルLLM (Ollama + ☁️Cloud TPU連携) で遊ぶ</button>
+          <button id="btn-mode-purchase" class="action-btn wide-btn">プロンプト購入で進む</button>
+        </div>
+
+        <div id="local-llm-panel" class="apikey-box local-llm-box hidden">
+          <div class="local-llm-head">
+            <strong>🖥️ Ubuntu ローカルLLM (Ollama) ＆ ☁️ Google Cloud TPU (v6e-4) 連携設定</strong>
+            <span id="local-llm-status-badge" class="assets-badge">検出中…</span>
+          </div>
+          <p class="apikey-note">このUbuntu PC上の Ollama ローカルモデルで動作し、必要に応じて Google Cloud TPU（<code>qwen4-bf16-worker</code> / <code>v6e-4</code> / <code>asia-northeast1-b</code>）をオンデマンド起動します（処理完了後は自動でTPU停止・20分安全タイマー付き）。</p>
+          <div class="local-llm-grid">
+            <label for="input-local-llm-url">接続先URL:</label>
+            <div class="local-llm-inline">
+              <input id="input-local-llm-url" type="text" value="http://127.0.0.1:11434" placeholder="http://127.0.0.1:11434">
+              <button id="btn-refresh-local-llm" type="button" class="mini-btn">🔄 モデル再読込</button>
+            </div>
+            <label for="select-local-llm-model">使用モデル:</label>
+            <div class="local-llm-inline">
+              <select id="select-local-llm-model"></select>
+              <button id="btn-unload-local-llm" type="button" class="mini-btn secondary" title="使っていない常駐モデルのRAMを即時解放します">🧹 メモリ解放</button>
+            </div>
+            <label for="select-local-llm-threads">🍃 エコモード:</label>
+            <select id="select-local-llm-threads">
+              <option value="2">🌱 超エコモード（最小負荷・超静音 / 2スレッド）</option>
+              <option value="3">🍃 エコモード（省CPU・ファン静音 / 3スレッド）</option>
+              <option value="4" selected>⚖️ バランス推奨（4スレッド / 静音と速度の両立）</option>
+              <option value="6">⚡ 速度優先（6スレッド / CPU負荷高め）</option>
+            </select>
+            <label>☁️ Cloud TPU:</label>
+            <div class="local-llm-inline" style="flex-wrap:wrap">
+              <span id="tpu-status-badge" class="assets-badge">TPU確認中…</span>
+              <button id="btn-refresh-tpu" type="button" class="mini-btn">🔄 状態確認</button>
+              <button id="btn-start-tpu" type="button" class="mini-btn">🚀 TPU起動</button>
+              <button id="btn-stop-tpu" type="button" class="mini-btn secondary">⏹️ TPU停止</button>
+            </div>
+          </div>
+          <p id="local-llm-model-hint" class="local-llm-hint">※ 開始時に未使用の大型モデルを自動解放し、1モデルのみ常駐させてメモリ消費を抑えます。👁️Vision対応モデル（qwen3.6 / gemma4 等）なら画面読取付きの高性能リアリティモードが稼働します。</p>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:680px;margin:0 auto 14px;font-size:13px">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;color:#fde047">
+              <input id="chk-local-llm-high-perf" type="checkbox" checked>
+              <span>🌟 高性能リアリティモードを有効にする（画面読取・思考自動判定・4択＆親密度乱高下・PSD立ち絵＆ボイス連動）</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;color:#7dd3fc">
+              <input id="chk-local-llm-tpu-auto" type="checkbox" checked>
+              <span>☁️ 必要時にローカルLLMから Google Cloud TPU (v6e-4) を自動起動する（新規背景生成・MusicGen作曲・完了後自動停止）</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+              <input id="chk-local-llm-bgm-enabled" type="checkbox" checked>
+              <span>🎵 シーン連動BGM（ローカル音源 / 内蔵17曲 / ローカルLLM・TPU作曲）を有効にする</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+              <input id="chk-local-llm-auto-bgm" type="checkbox" checked>
+              <span>🎼 会話内容・情景の変化に合わせてAIでBGMを自動選択・新規作曲する</span>
+            </label>
+          </div>
           <div class="row-btns">
-            <button id="btn-apikey-start" class="action-btn">保存して次へ進む</button>
+            <button id="btn-local-llm-start" class="action-btn local-llm-action">保存してローカルLLMで開始</button>
           </div>
         </div>
       </div>
@@ -248,49 +347,134 @@
       <div id="novel-bg" class="novel-bg stage-bg-layer"></div>
       <div id="novel-fx-overlay" class="stage-fx-overlay"></div>
 
-      <!-- 左上ライブ演出インジケーター -->
-      <div id="novel-stage-badge" class="stage-live-badge">🎬 100% ・ 静止</div>
+      <!-- 性格変化トースト通知 ＆ 親密度乱高下ポップ通知（縦積み・右上ボタン非干渉） -->
+      <div id="novel-toast-stack" class="novel-toast-stack">
+        <div id="personality-toast" class="personality-toast hidden"></div>
+        <div id="affection-swing-toast" class="affection-swing-toast hidden"></div>
+      </div>
 
-      <!-- 性格変化トースト通知 -->
-      <div id="personality-toast" class="personality-toast hidden"></div>
-
-      <!-- 3層GPUコンポジタ立ち絵ステージ（拡大縮小 × 有限モーション × 発話リップバウンスが干渉せず合成） -->
+      <!-- 4層GPUコンポジタ立ち絵ステージ（拡大縮小 × 有限モーション × 髪・全身ゆる揺れ × 発話リップバウンスが干渉せず合成） -->
       <div class="novel-stage">
         <div id="novel-rig" class="stage-camera-rig">
           <div id="novel-motion" class="stage-motion-layer">
-            <img id="novel-portrait" class="novel-portrait hidden" alt="ヒロイン立ち絵" src="">
+            <div id="novel-sway" class="stage-sway-layer">
+              <img id="novel-portrait" class="novel-portrait hidden" alt="ヒロイン立ち絵" src="">
+              <img id="novel-portrait-xfade" class="novel-portrait novel-portrait-xfade hidden" alt="" aria-hidden="true" src="">
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- 上部ミニHUD -->
-      <header class="novel-hud">
-        <div class="hud-pill" id="hud-char-stage">出会い (♥ 5%)</div>
-        <button class="hud-btn pers-btn" id="btn-open-personality" title="会話に合わせた性格変化の設定・手動変更">🎭 <span id="hud-personality">性格: 原作準拠</span></button>
-        <div class="hud-pill" id="hud-voice-status" title="AquesTalk1 ボイス利用状態">🔊 ボイス</div>
-        <div class="hud-pill" id="hud-balance">Gemini Local</div>
-        <button id="btn-replay-voice" class="hud-btn" title="現在のセリフ音声と演出を再生">🔊 再生</button>
-        <button id="btn-toggle-se" class="hud-btn" title="効果音(SE)のON/OFF切替">🔔 SE:ON</button>
-        <button id="btn-open-tachie-drawer" class="hud-btn tachie-btn" title="東方キャラ立絵スタジオ（作成・パーツ組替・リアルタイム色変え・スポイト置換）">👗 立ち絵・色変え</button>
-        <button id="btn-open-stage-studio" class="hud-btn hidden" title="『キャラステージ演出メーカー』単体スタジオを開く">🎬 演出スタジオ</button>
-        <button id="btn-open-voice-panel" class="hud-btn" title="ボイスON/OFF・AquesTalk実費分担パス/枠購入">🎙️ ボイス設定</button>
-        <button id="btn-open-saves" class="hud-btn" title="セーブデータ一覧読込・途中ターン巻き戻し・書出">💾 セーブ/ロード</button>
-        <button id="btn-new-bg" class="hud-btn" title="現在の会話内容に忠実な背景画像をAI生成">🎨 背景AI生成</button>
-      </header>
+      <!-- 右上の角 単一メニューボタン -->
+      <button id="btn-open-novel-sidebar" class="novel-corner-menu-btn" type="button" title="メニュー・ステータスを開く" aria-label="メニューを開く">
+        ☰ メニュー
+      </button>
+
+      <!-- サイドバー背面オーバーレイ -->
+      <div id="novel-sidebar-backdrop" class="novel-sidebar-backdrop hidden"></div>
+
+      <!-- 統合サイドバー（既存の全ステータス・操作ボタンを集約し重なりを解消） -->
+      <aside id="novel-sidebar" class="novel-sidebar hidden" aria-label="メニュー・ステータス">
+        <div class="drawer-head sidebar-head">
+          <h3>📋 メニュー・ステータス</h3>
+          <button id="btn-close-novel-sidebar" type="button" class="mini-btn secondary">✕ 閉じる</button>
+        </div>
+
+        <div class="sidebar-scroll-body">
+          <div class="sidebar-section">
+            <div class="sidebar-section-label">現在のステータス</div>
+            <div class="sidebar-status-list">
+              <div class="sidebar-stat-row">
+                <span class="sidebar-stat-key">関係・親密度</span>
+                <div class="hud-pill sidebar-stat-pill" id="hud-char-stage">知人 (♥ 15%)</div>
+              </div>
+              <div class="sidebar-stat-row">
+                <span class="sidebar-stat-key">🧪 媚薬</span>
+                <button type="button" class="hud-pill sidebar-stat-pill aph-stat-pill" id="hud-aphrodisiac-pill" title="クリックして媚薬（-100%〜+100%）を調整">⚖️ 0% (標準)</button>
+              </div>
+              <div class="sidebar-stat-row">
+                <span class="sidebar-stat-key">ボイス状態</span>
+                <div class="hud-pill sidebar-stat-pill" id="hud-voice-status" title="AquesTalk1 ボイス利用状態">🔊 ボイス</div>
+              </div>
+              <div class="sidebar-stat-row">
+                <span class="sidebar-stat-key">利用モード</span>
+                <div class="hud-pill sidebar-stat-pill" id="hud-balance">ローカルLLM (Ollama)</div>
+              </div>
+              <div class="sidebar-stat-row" id="row-sidebar-tpu-status">
+                <span class="sidebar-stat-key">Cloud TPU</span>
+                <button type="button" class="hud-pill sidebar-stat-pill api-cost-stat-pill" id="hud-tpu-status-pill" title="クリックしてAI・Cloud TPU設定を開く">☁️ TPU: STOPPED</button>
+              </div>
+              <div class="sidebar-stat-row">
+                <span class="sidebar-stat-key">ステージ演出</span>
+                <div id="novel-stage-badge" class="stage-live-badge sidebar-stat-pill">🎬 100% ・ 静止</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-section-label">サウンド・ボイス再生</div>
+            <div class="sidebar-quick-grid">
+              <button id="btn-replay-voice" type="button" class="hud-btn sidebar-quick-btn" title="現在のセリフ音声と演出を再生">🔊 再生</button>
+              <button id="btn-toggle-bgm" type="button" class="hud-btn sidebar-quick-btn" title="BGMのON/OFF切替">🎵 BGM:ON</button>
+              <button id="btn-toggle-se" type="button" class="hud-btn sidebar-quick-btn" title="効果音(SE)のON/OFF切替">🔔 SE:ON</button>
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-section-label">機能・各種設定</div>
+            <div class="sidebar-nav-list">
+              <button class="hud-btn pers-btn sidebar-nav-btn" id="btn-open-personality" type="button" title="会話に合わせた性格変化の設定・手動変更">
+                <span class="sidebar-nav-title">🎭 性格・適応モード</span>
+                <span id="hud-personality" class="sidebar-nav-badge">性格: 原作準拠</span>
+              </button>
+              <button class="hud-btn aph-nav-btn sidebar-nav-btn" id="btn-open-aphrodisiac" type="button" title="媚薬 (-100%〜+100%) で絶望シチュエーション〜あとひと押しで結婚式まで自在に調整">
+                <span class="sidebar-nav-title">🧪 媚薬・シチュエーション</span>
+                <span id="hud-aphrodisiac-badge" class="sidebar-nav-badge">0% 標準</span>
+              </button>
+              <button class="hud-btn ai-brain-btn sidebar-nav-btn" id="btn-open-ai-brain" type="button" title="ローカルLLM切替・Cloud TPUオンデマンド起動・エコモード設定">
+                <span class="sidebar-nav-title">🧠 AIモデル・Cloud TPU設定</span>
+                <span id="hud-ai-brain" class="sidebar-nav-badge">ローカルLLM</span>
+              </button>
+              <button id="btn-open-tachie-drawer" type="button" class="hud-btn tachie-btn sidebar-nav-btn" title="東方キャラ立絵スタジオ（作成・パーツ組替・リアルタイム色変え・スポイト置換）">
+                <span class="sidebar-nav-title">👗 立ち絵・色変え</span>
+                <span class="sidebar-nav-arrow">›</span>
+              </button>
+              <button id="btn-open-voice-panel" type="button" class="hud-btn sidebar-nav-btn" title="ボイス・BGM選曲/AI作曲・効果音設定">
+                <span class="sidebar-nav-title">🎙️ ボイス・BGM・SE設定</span>
+                <span class="sidebar-nav-arrow">›</span>
+              </button>
+              <button id="btn-open-saves" type="button" class="hud-btn sidebar-nav-btn" title="セーブデータ一覧読込・途中ターン巻き戻し・書出">
+                <span class="sidebar-nav-title">💾 セーブ / ロード</span>
+                <span class="sidebar-nav-arrow">›</span>
+              </button>
+              <button id="btn-new-bg" type="button" class="hud-btn sidebar-nav-btn" title="現在の会話内容に忠実な背景画像をAI生成">
+                <span class="sidebar-nav-title">🎨 背景AI生成</span>
+                <span class="sidebar-nav-arrow">›</span>
+              </button>
+              <button id="btn-open-stage-studio" type="button" class="hud-btn sidebar-nav-btn hidden" title="『キャラステージ演出メーカー』単体スタジオを開く">
+                <span class="sidebar-nav-title">🎬 演出スタジオ</span>
+                <span class="sidebar-nav-arrow">↗</span>
+              </button>
+              <button id="btn-sidebar-return-title" type="button" class="hud-btn sidebar-nav-btn sidebar-return-btn" title="初期画面（タイトル）へ戻る">
+                <span class="sidebar-nav-title">🏠 タイトル画面へ戻る</span>
+                <span class="sidebar-nav-arrow">↩</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
 
       <!-- 半透明メッセージボックス -->
       <div id="novel-textbox" class="novel-textbox" title="クリックまたはSpace/Enterで進む">
         <p id="novel-text-content" class="novel-text"></p>
+        <div id="novel-translation-sub" class="novel-translation-sub hidden"></div>
         <span id="novel-next-hint" class="novel-next-hint">▼ クリックして次へ</span>
       </div>
 
-      <!-- 3択の選択肢ボタン ＋ 会話自由入力バー（性格や距離感を自分の言葉で自在に誘導可能） -->
+      <!-- 選択肢ボタン（自由記述は廃止・選択肢のみで親密度が乱高下） -->
       <div id="novel-choices-wrap" class="novel-choices-wrap hidden">
+        <div id="choices-tension-bar" class="choices-tension-bar">⚖️ 選択肢のみで進行（自由記述なし）— 画面の表情・状況を見極めて選んでください（親密度が激しく乱高下します）</div>
         <div id="novel-choices" class="novel-choices"></div>
-        <form id="free-talk-form" class="free-talk-bar">
-          <input id="input-free-talk" type="text" maxlength="80" placeholder="💬 自分の言葉で自由に話しかける（例：頭を撫でる／もっと甘えていいよ 等）">
-          <button id="btn-free-talk-send" type="submit" class="mini-btn">話しかける</button>
-        </form>
       </div>
 
       <!-- 結婚式ゴール祝福オーバーレイ -->
@@ -304,7 +488,10 @@
       <aside id="personality-drawer" class="saves-drawer pers-drawer hidden">
         <div class="drawer-head">
           <h3>🎭 性格変更 ＆ 会話適応モード</h3>
-          <button id="btn-close-personality" class="mini-btn">閉じる</button>
+          <div class="drawer-head-actions">
+            <button type="button" class="mini-btn secondary btn-back-to-sidebar">← メニュー</button>
+            <button id="btn-close-personality" type="button" class="mini-btn">✕ 閉じる</button>
+          </div>
         </div>
         <p class="drawer-caption">会話の接し方に合わせてAIが毎ターン性格を変化させるほか、好きな性格（最大2つ）やニュアンスを手動指定・固定できます。</p>
 
@@ -326,11 +513,63 @@
         <div id="personality-chip-list" class="pers-chip-list"></div>
       </aside>
 
-      <!-- ゲーム内 AquesTalk1 ボイス設定・実費分担プラン購入ドロワー -->
+      <!-- ==================== 🧪 媚薬（シチュエーション・難易度調整）ドロワー ==================== -->
+      <aside id="aphrodisiac-drawer" class="saves-drawer pers-drawer hidden" aria-label="媚薬設定">
+        <div class="drawer-head">
+          <h3>🧪 媚薬設定（-100% 〜 +100%）</h3>
+          <div class="drawer-head-actions">
+            <button type="button" class="mini-btn secondary btn-back-to-sidebar">← メニュー</button>
+            <button id="btn-close-aphrodisiac" type="button" class="mini-btn">✕ 閉じる</button>
+          </div>
+        </div>
+        <p class="drawer-caption">媚薬の量を -100%〜+100% で調整できます。マイナスほど喧嘩・不倫疑惑・暗い感情が強く強調される超高難度ルート、プラスほど甘く +100% はあとひと押しで結婚式になるチート状況に変化します（0% で従来どおり）。</p>
+
+        <div class="aphrodisiac-card aphrodisiac-card-drawer" data-aph-theme="normal">
+          <div class="aph-head">
+            <span class="aph-title">現在の媚薬レベル</span>
+            <span id="lbl-aph-drawer-badge" class="aph-badge">0% ・ 標準</span>
+          </div>
+          <div class="aph-slider-row">
+            <span class="aph-end-lbl neg">-100%</span>
+            <input id="rng-aph-drawer" class="aph-range" type="range" min="-100" max="100" step="1" value="0" aria-label="媚薬レベル">
+            <span class="aph-end-lbl pos">+100%</span>
+          </div>
+          <div class="aph-num-row">
+            <label for="inp-aph-drawer-num">数値指定:</label>
+            <input id="inp-aph-drawer-num" type="number" min="-100" max="100" step="1" value="0">
+            <span>%</span>
+            <button id="btn-aph-reset-zero" type="button" class="save-mini-btn alt">0%（従来どおり）に戻す</button>
+          </div>
+          <div class="aph-presets">
+            <button type="button" class="aph-preset-btn" data-aph-set="-100">💔 -100% 絶望</button>
+            <button type="button" class="aph-preset-btn" data-aph-set="-50">⛈️ -50% 波乱</button>
+            <button type="button" class="aph-preset-btn active" data-aph-set="0">⚖️ 0% 標準</button>
+            <button type="button" class="aph-preset-btn" data-aph-set="50">💗 +50% 甘々</button>
+            <button type="button" class="aph-preset-btn" data-aph-set="100">💍 +100% 結婚式直前</button>
+          </div>
+          <p id="lbl-aph-drawer-desc" class="aph-desc">0%：従来どおりの標準バランス（初期親密度 15%）で遊べます。</p>
+        </div>
+
+        <div class="aph-guide-box">
+          <div class="aph-guide-item neg"><strong>💔 -100% 〜 -70%（絶望・修羅場／超高難度）</strong><br>激しい喧嘩・不倫や裏切り疑惑・深い不信など暗い感情や思考が極端に強調されます。親密度は上がりにくく急落しやすい最難関ルート（初期親密度 0〜5%）。</div>
+          <div class="aph-guide-item"><strong>⚖️ 0%（標準・従来どおり）</strong><br>一切の補正なし。原作準拠の出会い（初期親密度 15%）と従来の攻略バランスで遊べます。</div>
+          <div class="aph-guide-item pos"><strong>💍 +70% 〜 +100%（結婚式直前・チート）</strong><br>理性がとろけるほど深く愛され、初期親密度 75〜95% のプロポーズ待ち状態からスタート。あとひと押しで感動の結婚式ゴールへ到達できます。</div>
+        </div>
+
+        <div class="aph-drawer-actions">
+          <button id="btn-aph-restart-prologue" type="button" class="action-btn small" style="width:100%">🔄 この媚薬設定で最初から始める（プロローグ刷新）</button>
+          <p class="aph-drawer-note">※ 最初からやり直さずにこのまま閉じた場合も、次のターンから新しい媚薬設定が会話・親密度査定に即時反映されます。</p>
+        </div>
+      </aside>
+
+      <!-- ゲーム内 AquesTalk1 ボイス・BGM・効果音設定ドロワー -->
       <aside id="voice-drawer" class="saves-drawer hidden">
         <div class="drawer-head">
-          <h3>🎙️ ボイス・効果音管理</h3>
-          <button id="btn-close-voice-drawer" class="mini-btn">閉じる</button>
+          <h3>🎙️ ボイス・BGM・効果音管理</h3>
+          <div class="drawer-head-actions">
+            <button type="button" class="mini-btn secondary btn-back-to-sidebar">← メニュー</button>
+            <button id="btn-close-voice-drawer" type="button" class="mini-btn">✕ 閉じる</button>
+          </div>
         </div>
         <p id="vd-pool-text" style="font-size:12px;line-height:1.5;margin-bottom:8px;color:#cbd5e1"></p>
         <div class="vm-bar-bg" style="margin-bottom:12px"><div id="vd-bar-fill" class="vm-bar-fill" style="width:0%"></div></div>
@@ -338,13 +577,29 @@
           <input id="chk-hud-voice-enabled" type="checkbox" checked>
           <span>AquesTalkボイス再生を有効にする（OFF時は消費ゼロ）</span>
         </label>
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px">
           <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
             <input id="chk-hud-se-enabled" type="checkbox" checked>
             <span>効果音(SE)</span>
           </label>
           <input id="rng-se-volume" type="range" min="10" max="100" value="80" style="flex:1">
           <button id="btn-test-se-hud" class="mini-btn secondary">試聴</button>
+        </div>
+        <div style="border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:10px;margin-bottom:12px;background:rgba(15,23,42,0.55)">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;color:#bae6fd">
+              <input id="chk-vd-bgm-enabled" type="checkbox" checked>
+              <span>🎵 BGM</span>
+            </label>
+            <input id="rng-vd-bgm-volume" type="range" min="5" max="100" value="42" style="flex:1">
+            <button id="btn-vd-compose-bgm" type="button" class="save-mini-btn" title="現在の会話内容と情景に合わせた専用BGMをAIで新規作曲して保存します">🎼 今の場面からAI作曲</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;margin-bottom:7px;font-size:12px;cursor:pointer;color:#e2e8f0">
+            <input id="chk-vd-auto-bgm-gen" type="checkbox" checked>
+            <span>🤖 会話・感情・場面変化でAIが自動選曲／新規作曲する</span>
+          </label>
+          <select id="sel-bgm-track" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #475569;padding:6px 8px;border-radius:6px;font-size:12px"></select>
+          <div id="lbl-current-bgm-detail" style="font-size:11px;color:#94a3b8;margin-top:6px;line-height:1.4">現在BGM: 未再生</div>
         </div>
         <p id="vd-user-entitlement" style="font-size:13px;color:#38bdf8;margin-bottom:10px"></p>
         <div id="vd-plan-buttons" class="saves-list"></div>
@@ -354,7 +609,10 @@
       <aside id="color-custom-drawer" class="saves-drawer pers-drawer hidden">
         <div class="drawer-head">
           <h3>👗 立ち絵作成・色変えスタジオ</h3>
-          <button id="btn-close-color-drawer" class="mini-btn">閉じる</button>
+          <div class="drawer-head-actions">
+            <button type="button" class="mini-btn secondary btn-back-to-sidebar">← メニュー</button>
+            <button id="btn-close-color-drawer" type="button" class="mini-btn">✕ 閉じる</button>
+          </div>
         </div>
         <button id="btn-launch-full-tachie-studio" class="mini-btn" style="width:100%;padding:10px;margin-bottom:10px;background:linear-gradient(135deg,#ec4899,#8b5cf6);font-size:13px">
           🌸 フル機能『東方キャラ立絵スタジオ』を開く（PSDパーツ組替・部位別色変え・全表情出力）
@@ -365,6 +623,10 @@
             <strong style="font-size:12px;color:#f472b6">🎨 リアルタイム雰囲気フィルター（PNG/PSD共通）</strong>
             <button id="btn-reset-live-color" class="save-mini-btn alt">リセット</button>
           </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer">
+            <input id="chk-live-blink" type="checkbox" checked>
+            <span>👁️ 会話中の自然な瞬きアニメーションを有効にする</span>
+          </label>
           <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer">
             <input id="chk-auto-time-tint" type="checkbox" checked>
             <span>背景の夕暮れ・夜に合わせて立ち絵の光色を自動なじませ</span>
@@ -398,6 +660,134 @@
             <canvas id="sprite-eyedropper-canvas" class="eyedropper-mini-canvas hidden" title="色を変えたい箇所（服・髪・リボン等）をクリックしてください"></canvas>
             <div id="live-color-rules-list" style="display:flex;flex-direction:column;gap:6px"></div>
           </div>
+        </div>
+      </aside>
+
+      <!-- ==================== 🧠 高性能リアリティモード ＆ AI画面解析モニター ドロワー ==================== -->
+      <aside id="ai-brain-drawer" class="saves-drawer pers-drawer hidden">
+        <div class="drawer-head">
+          <h3>🧠 AIモデル・Cloud TPU設定</h3>
+          <div class="drawer-head-actions">
+            <button type="button" class="mini-btn secondary btn-back-to-sidebar">← メニュー</button>
+            <button id="btn-close-ai-brain" type="button" class="mini-btn">✕ 閉じる</button>
+          </div>
+        </div>
+        <p class="drawer-caption">ローカルLLM（Ollama）で高性能リアリティモードを実行し、必要に応じて Google Cloud TPU（<code>qwen4-bf16-worker</code> / <code>v6e-4</code>）をオンデマンド起動できます。</p>
+
+        <div class="pers-mode-box">
+          <div class="hud-ai-switch-box">
+            <label for="sel-hud-ai-mode" style="font-size:12px;font-weight:700;color:#7dd3fc">🔌 使用中のAIエンジン（会話途中でも切替可能）</label>
+            <select id="sel-hud-ai-mode" class="hud-select">
+              <option value="local_llm">🖥️ ローカルLLM (Ollama + Cloud TPU連携)</option>
+              <option value="purchase">💳 プロンプト購入モード</option>
+            </select>
+            <div id="hud-local-llm-controls" class="hud-local-llm-controls hidden">
+              <div style="display:flex;gap:6px;align-items:center">
+                <select id="sel-hud-local-llm-model" class="hud-select" style="flex:1"></select>
+                <button id="btn-hud-refresh-local-llm" type="button" class="save-mini-btn" title="ローカルLLMモデル一覧を再取得">🔄</button>
+                <button id="btn-hud-unload-local-llm" type="button" class="save-mini-btn alt" title="使っていない常駐モデルをアンロードしてメモリを解放">🧹解放</button>
+              </div>
+              <label for="sel-hud-local-llm-threads" style="font-size:11.5px;font-weight:700;color:#86efac;margin-top:4px">🍃 エコモード（CPU負荷・ファン静音設定）</label>
+              <select id="sel-hud-local-llm-threads" class="hud-select">
+                <option value="2">🌱 超エコモード（最小負荷・超静音 / 2スレッド）</option>
+                <option value="3">🍃 エコモード（省CPU・ファン静音 / 3スレッド）</option>
+                <option value="4" selected>⚖️ バランス推奨（4スレッド）</option>
+                <option value="6">⚡ 速度優先（6スレッド / 高負荷）</option>
+              </select>
+              <div id="lbl-hud-local-llm-status" style="font-size:11px;color:#86efac"></div>
+              <div id="hud-tpu-controls" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(125,211,252,.25);display:flex;flex-direction:column;gap:5px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+                  <span style="font-size:11.5px;font-weight:700;color:#7dd3fc">☁️ Google Cloud TPU (v6e-4)</span>
+                  <span id="lbl-hud-tpu-status" style="font-size:11px;color:#cbd5e1">確認中…</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button id="btn-hud-refresh-tpu" type="button" class="save-mini-btn">🔄 状態</button>
+                  <button id="btn-hud-start-tpu" type="button" class="save-mini-btn">🚀 TPU起動</button>
+                  <button id="btn-hud-stop-tpu" type="button" class="save-mini-btn alt">⏹️ TPU停止</button>
+                </div>
+                <label style="font-size:11.5px;color:#bae6fd;display:flex;align-items:center;gap:6px;cursor:pointer">
+                  <input id="chk-hud-tpu-auto" type="checkbox" checked>
+                  <span>必要時にローカルLLMからTPUを自動起動する（完了後自動停止）</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <label>
+            <input id="chk-hud-show-translation" type="checkbox" checked>
+            <span>🌐 翻訳ツール：中国語・英語出力を自動日本語化＆原文を併記</span>
+          </label>
+          <label style="font-weight:700;color:#fde047">
+            <input id="chk-hud-high-perf" type="checkbox">
+            <span>🌟 高性能リアリティモードを有効にする（ローカルLLM / Cloud TPU連携）</span>
+          </label>
+          <label>
+            <input id="chk-hud-auto-psd" type="checkbox" checked>
+            <span>👗 『立ち絵スタジオ』PSD衣装・目/口/眉/漫符・口パク自動連動</span>
+          </label>
+          <label>
+            <input id="chk-hud-blink" type="checkbox" checked>
+            <span>👁️ 会話中のキャラクター自動瞬きアニメーション</span>
+          </label>
+          <label>
+            <input id="chk-hud-auto-bgm" type="checkbox" checked>
+            <span>🎼 会話内容・シーンに合わせてAIでBGMを自動選択・新規作曲</span>
+          </label>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+            <label style="display:flex;align-items:center;gap:6px">
+              <input id="chk-hud-bgm-enabled" type="checkbox" checked>
+              <span>🎵 BGM</span>
+            </label>
+            <input id="rng-bgm-volume" type="range" min="5" max="100" value="42" style="flex:1">
+            <button id="btn-regen-ai-bgm" class="save-mini-btn" title="現在の会話・情景に合わせたオリジナルBGMをAI作曲して保存">🎼 AI作曲</button>
+          </div>
+        </div>
+
+        <div id="ai-monitor-readout" class="saves-list ai-monitor-box"></div>
+      </aside>
+
+      <!-- ==================== 💴 Gemini APIキー利用料金 ＆ トークン明細 ドロワー ==================== -->
+      <aside id="api-cost-drawer" class="saves-drawer pers-drawer hidden" aria-label="API利用料金・トークン明細">
+        <div class="drawer-head">
+          <h3>💴 API利用料金 ＆ トークン明細</h3>
+          <div class="drawer-head-actions">
+            <button type="button" class="mini-btn secondary btn-back-to-sidebar">← メニュー</button>
+            <button id="btn-close-api-cost" type="button" class="mini-btn">✕ 閉じる</button>
+          </div>
+        </div>
+        <p class="drawer-caption">Gemini APIキー利用時の実測トークン数（入力・出力・思考）・背景画像生成・AI音楽生成から算出した利用料金です（PCローカルに自動保存されます）。</p>
+
+        <div class="api-cost-cfg-bar" style="flex-direction:column;align-items:stretch;gap:7px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <div>
+              <div id="lbl-auto-fx-badge" style="font-size:13px;font-weight:800;color:#fde047">🤖 自動円レート: 1 USD = ¥--.--</div>
+              <div id="lbl-auto-fx-meta" style="font-size:10.5px;color:#94a3b8">AI・リアルタイム為替から自動取得中…</div>
+            </div>
+            <button id="btn-refresh-auto-fx" type="button" class="save-mini-btn" title="AI・為替データから最新のドル円レートを再取得します">🔄 最新レート自動取得</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;border-top:1px dashed rgba(148,163,184,0.22);padding-top:6px;flex-wrap:wrap">
+            <label for="sel-api-billing-tier" style="font-size:11.5px;color:#cbd5e1;white-space:nowrap">課金区分:</label>
+            <select id="sel-api-billing-tier" style="flex:1;min-width:180px;background:#0f172a;color:#f8fafc;border:1px solid #475569;padding:5px 7px;border-radius:6px;font-size:12px">
+              <option value="paid">💳 従量課金 (Paid Tier) 料金表示</option>
+              <option value="free_tier">🎁 AI Studio 無料枠 (¥0＋参考換算表示)</option>
+            </select>
+          </div>
+          <details style="font-size:11px;color:#94a3b8">
+            <summary style="cursor:pointer;user-select:none">⚙️ 固定レートを手動指定する場合（通常は自動取得でOK）</summary>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap">
+              <span>1 USD =</span>
+              <input id="inp-api-usd-jpy" type="number" min="50" max="400" step="0.1" value="158" style="width:74px;background:#0f172a;color:#f8fafc;border:1px solid #475569;padding:4px 6px;border-radius:6px;font-size:12px;text-align:right">
+              <span>円</span>
+              <button id="btn-save-usd-jpy" type="button" class="save-mini-btn alt">手動固定</button>
+              <button id="btn-restore-auto-fx" type="button" class="save-mini-btn">🤖 AI自動取得に戻す</button>
+            </div>
+          </details>
+        </div>
+
+        <div id="api-cost-readout" class="saves-list ai-monitor-box"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.2);flex-wrap:wrap">
+          <button id="btn-reset-session-cost" type="button" class="save-mini-btn alt">🔄 今回のプレイ集計を0に戻す</button>
+          <button id="btn-reset-all-cost" type="button" class="save-mini-btn danger">🗑 累計料金履歴をリセット</button>
         </div>
       </aside>
     </section>
@@ -438,11 +828,38 @@
         </div>
       </div>
     </div>
+
+    <!-- ==================== APIエラー・接続切断 ＆ 再実行ポップアップモーダル ==================== -->
+    <div id="api-error-modal" class="modal-backdrop api-error-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="api-error-title">
+      <div class="api-error-card">
+        <div class="drawer-head api-error-head">
+          <h3 id="api-error-title">⚠️ 通信・APIエラーが発生しました</h3>
+          <span id="api-error-net-badge" class="assets-badge ok">接続確認中</span>
+        </div>
+        <p id="api-error-action-label" class="api-error-action-label"></p>
+        <p id="api-error-summary" class="api-error-summary"></p>
+        <pre id="api-error-detail" class="api-error-detail"></pre>
+
+        <details id="api-error-cfg-box" class="api-error-cfg-details">
+          <summary>🔧 接続先サーバーURLをこの場で確認・変更する</summary>
+          <div class="api-error-cfg-grid">
+            <label for="input-err-server-url">サーバーURL:</label>
+            <input id="input-err-server-url" type="text" placeholder="http://debian.local:8096">
+          </div>
+        </details>
+
+        <div class="api-error-actions">
+          <button id="btn-api-error-retry" type="button" class="action-btn small api-retry-primary-btn">🔄 プロンプトを再送信・再実行</button>
+          <button id="btn-api-error-close" type="button" class="action-btn small secondary-action">このまま閉じる（現在の場面を維持）</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <audio id="voice-player"></audio>
   <script src="stage_fx.js"></script>
   <script src="tachie_color_live.js"></script>
+  <script src="tachie_live_psd.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

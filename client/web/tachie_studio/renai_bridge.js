@@ -1,7 +1,7 @@
 /**
  * 『東方キャラ立絵スタジオ』 ⇄ 『東方Project恋愛シミュレーター』 統合ブリッジ (renai_bridge.js)
  * スタジオで編集・パーツ組替・部位別色変え・スポイト色置換した立ち絵を、
- * ワンクリック（単一表情 または 全表情プリセット一括）で恋愛シミュレーターのヒロイン立ち絵へ即時反映する。
+ * ワンクリック（単一表情 または 全表情プリセット＋瞬き用目閉じ差分一括）で恋愛シミュレーターのヒロイン立ち絵へ即時反映する。
  */
 (function () {
   "use strict";
@@ -11,7 +11,9 @@
 
   const PRESET_TO_EMOTION = [
     { match: "通常", emo: "normal", file: "normal(普通).png" },
+    { match: "目閉じ", emo: "blink", file: "blink(目閉じ).png" },
     { match: "笑顔", emo: "smile", file: "smile(笑顔).png" },
+    { match: "ウィンク", emo: "wink", file: "wink(ウィンク).png" },
     { match: "照れ", emo: "blush", file: "blush(赤面微笑).png" },
     { match: "怒り", emo: "angry", file: "angry(怒り).png" },
     { match: "困り", emo: "troubled", file: "troubled(困り).png" },
@@ -55,7 +57,9 @@
     emoSel.style.cssText = "background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:5px 6px;font-size:12px;";
     [
       ["normal(普通).png", "表情枠: 通常 (normal)"],
+      ["blink(目閉じ).png", "瞬き枠: 目閉じ (blink)"],
       ["smile(笑顔).png", "表情枠: 笑顔 (smile)"],
+      ["wink(ウィンク).png", "表情枠: ウィンク (wink)"],
       ["blush(赤面微笑).png", "表情枠: 赤面・照れ (blush)"],
       ["question(疑問).png", "表情枠: 疑問 (question)"],
       ["angry(怒り).png", "表情枠: 怒り (angry)"],
@@ -98,7 +102,7 @@
     const btnBatch = document.createElement("button");
     btnBatch.className = "action-btn secondary";
     btnBatch.style.cssText = "background:#0284c7;color:#fff;border:none;font-size:12px;padding:6px 10px;";
-    btnBatch.title = "現在の色変え・フィルターを維持したまま全表情差分を一括生成して恋愛シミュレーターへ登録します";
+    btnBatch.title = "現在の色変え・フィルターを維持したまま全表情差分＋瞬き差分を一括生成して恋愛シミュレーターへ登録します";
     btnBatch.textContent = "📦 全表情を色変え一括反映";
     btnBatch.onclick = async () => {
       const canvas = document.getElementById("previewCanvas");
